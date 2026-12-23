@@ -34,82 +34,77 @@ function RotatablePic({ src, alt, height }) {
     </div>
   )
 }
-const InstagramIcon = () => (
-  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-    <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
-    <circle cx="12" cy="12" r="4.2" />
-    <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none" />
-  </svg>
-)
-
-const FacebookIcon = () => (
-  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z" />
-  </svg>
-)
-
-const TikTokIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M19.6 6.3a4.8 4.8 0 0 1-3.5-4.6h-3.4v13.1a2.9 2.9 0 1 1-2-2.7V8.6a6.3 6.3 0 1 0 5.4 6.2V8.1a8 8 0 0 0 4.7 1.5V6.2c-.4 0-.8 0-1.2.1z" />
-  </svg>
-)
-
-const WhatsAppIcon = () => (
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z" />
-  </svg>
-)
+const InstagramIcon = () => (<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none" /></svg>)
+const FacebookIcon = () => (<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z" /></svg>)
+const TikTokIcon = () => (<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 6.3a4.8 4.8 0 0 1-3.5-4.6h-3.4v13.1a2.9 2.9 0 1 1-2-2.7V8.6a6.3 6.3 0 1 0 5.4 6.2V8.1a8 8 0 0 0 4.7 1.5V6.2c-.4 0-.8 0-1.2.1z" /></svg>)
+const WhatsAppIcon = () => (<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z" /></svg>)
 
 export default function Home() {
   const [products, setProducts] = useState([]); const [cart, setCart] = useState([])
   const [cat, setCat] = useState("All"); const [search, setSearch] = useState("")
   const [showCart, setShowCart] = useState(false); const [selected, setSelected] = useState(null)
-  const [bookings, setBookings] = useState([]); const [showAdmin, setShowAdmin] = useState(false)
   const [name, setName] = useState(""); const [phone, setPhone] = useState("")
   const [dressType, setDressType] = useState("Harusi"); const [fittingDate, setFittingDate] = useState("")
   const [fittingTime, setFittingTime] = useState("10:00"); const [eventDate, setEventDate] = useState("")
   const [notes, setNotes] = useState(""); const [bookingDone, setBookingDone] = useState(false)
-  const [lastBooking, setLastBooking] = useState(null)
+  const [errors, setErrors] = useState({}); const [submitting, setSubmitting] = useState(false)
 
-  const loadBookings = async () => { const { data } = await supabase.from("bookings").select("*").order("fitting_date", { ascending: true }); setBookings(data || []) }
-  useEffect(() => { supabase.from("products").select("*").order("id", { ascending: true }).then(({ data }) => setProducts(data || [])); loadBookings() }, [])
+  useEffect(() => { supabase.from("products").select("id,name,cat,event,img,rating").order("id", { ascending: true }).then(({ data, error }) => { if (error) console.log(error); setProducts(data || []) }) }, [])
 
   const filtered = products.filter(p => (cat === "All" || p.cat === cat || p.event === cat) && (p.name || "").toLowerCase().includes(search.toLowerCase()))
   const whatsappMsg = encodeURIComponent(`Habari Dada Fundi! 👗 Napenda mavazi haya:\n${cart.map(i => `- ${i.name} (${i.event || i.cat || ""}) x${i.qty}`).join("\n")}\nNaomba maelezo zaidi.`)
   const todayStr = new Date().toISOString().split("T")[0]
-  const todaysFittings = bookings.filter(b => b.fitting_date === todayStr)
   const stars = r => { const n = Math.min(5, Math.max(0, Number(r) || 5)); return "★".repeat(n) + "☆".repeat(5 - n) }
   const addToCart = p => { const f = cart.find(i => i.id === p.id); if (f) setCart(cart.map(i => i.id === p.id ? { ...i, qty: i.qty + 1 } : i)); else setCart([...cart, { ...p, qty: 1 }]) }
 
+  const validateBooking = () => {
+    const e = {}
+    const cleanName = name.trim().replace(/\s+/g, " ")
+    const cleanPhone = phone.replace(/[\s-]/g, "")
+    const today = new Date(); today.setHours(0,0,0,0)
+    if (cleanName.length < 3) e.name = "Andika jina kamili, angalau herufi 3"
+    else if (cleanName.length > 50) e.name = "Jina ni refu sana, max herufi 50"
+    else if (!/^[A-Za-zÀ-ÿ' ]+$/.test(cleanName)) e.name = "Jina liwe herufi tu, hakuna namba"
+    if (!/^(?:\+255|255|0)(6|7)\d{8}$/.test(cleanPhone)) e.phone = "Simu si sahihi. Mfano: 0764073485 au +255764073485"
+    if (!fittingDate) e.fittingDate = "Chagua tarehe ya fitting"
+    else if (new Date(fittingDate) < today) e.fittingDate = "Fitting haiwezi kuwa tarehe iliyopita"
+    else if (new Date(fittingDate) > new Date(Date.now() + 365*24*60*60*1000)) e.fittingDate = "Fitting ni mbali sana, max mwaka 1"
+    if (!eventDate) e.eventDate = "Chagua tarehe ya shughuli"
+    else if (fittingDate && new Date(eventDate) < new Date(fittingDate)) e.eventDate = "Shughuli lazima iwe baada ya fitting"
+    if (!fittingTime) e.fittingTime = "Chagua saa"
+    else if (fittingTime < "08:00" || fittingTime > "19:00") e.fittingTime = "Saa za kazi ni 08:00 hadi 19:00"
+    if (notes.length > 300) e.notes = "Maelezo max herufi 300"
+    if (!["Harusi","Send Off","Kitchen Party","Mitoko","Mwingine"].includes(dressType)) e.dressType = "Chagua aina ya gauni"
+    setErrors(e)
+    return Object.keys(e).length === 0 ? { cleanName, cleanPhone } : null
+  }
+
   const submitBooking = async e => {
     e.preventDefault()
-    if (!name || !phone || !fittingDate || !eventDate) { alert("Tafadhali jaza Jina, Simu, Fitting na Shughuli"); return }
-    const { data } = await supabase.from("bookings").insert([{ name, phone, dress_type: dressType, fitting_date: fittingDate, fitting_time: fittingTime, event_date: eventDate, notes, total_amount: 0, amount_paid: 0, payment_status: "Hajailipa" }]).select().single()
-    setLastBooking(data)
-    const msg = encodeURIComponent(`👗 BOOKING MPYA - DADA FUNDI\n\nJina: ${name}\nSimu: ${phone}\nAina: ${dressType}\n📏 Fitting: ${fittingDate} Saa ${fittingTime}\n🎉 Shughuli: ${eventDate}\nMaelezo: ${notes || "-"}`)
-    window.open(`https://wa.me/255748762085?text=${msg}`, "_blank"); setBookingDone(true); loadBookings()
+    if (submitting) return
+    const valid = validateBooking()
+    if (!valid) { alert("Tafadhali rekebisha makosa yenye rangi nyekundu"); return }
+    setSubmitting(true)
+    const phone255 = valid.cleanPhone.startsWith("+") ? valid.cleanPhone.slice(1) : valid.cleanPhone.startsWith("0") ? "255" + valid.cleanPhone.slice(1) : valid.cleanPhone
+    const { error } = await supabase.from("bookings").insert([{ name: valid.cleanName, phone: phone255, dress_type: dressType, fitting_date: fittingDate, fitting_time: fittingTime, event_date: eventDate, notes: notes.trim().slice(0,300), total_amount: 0, amount_paid: 0, payment_status: "Hajailipa" }])
+    setSubmitting(false)
+    if (error) { alert("Booking imeshindikana: " + error.message); return }
+    const msg = encodeURIComponent(`👗 BOOKING MPYA - DADA FUNDI\n\nJina: ${valid.cleanName}\nSimu: ${phone255}\nAina: ${dressType}\n📏 Fitting: ${fittingDate} Saa ${fittingTime}\n🎉 Shughuli: ${eventDate}\nMaelezo: ${notes.trim() || "-"}`)
+    window.open(`https://wa.me/255748762085?text=${msg}`, "_blank"); setBookingDone(true)
   }
-  const updatePayment = async (id, amount_paid, total_amount) => {
-    const remaining = total_amount - amount_paid
-    const status = remaining <= 0 && total_amount > 0 ? "Amelipa Kamili ✅" : amount_paid > 0 ? "Amelipa Nusu" : "Hajailipa"
-    await supabase.from("bookings").update({ amount_paid, total_amount, payment_status: status }).eq("id", id); loadBookings()
-  }
-  const sendReminder = b => {
-    const msg = encodeURIComponent(`Habari ${b.name} 🥰\nKumbusho kutoka Dada Fundi 👗\n\n📏 Fitting: ${b.fitting_date} Saa ${b.fitting_time || "10:00"}\n🎉 Shughuli: ${b.event_date}\nAina: ${b.dress_type}\n\nKaribu!`)
-    window.open(`https://wa.me/${(b.phone || "").replace(/[^0-9]/g, "")}?text=${msg}`, "_blank")
-  }
-  const calendarLink = b => {
-    const date = (b?.fitting_date || fittingDate).replaceAll("-", "")
+  const calendarLink = () => {
+    const date = fittingDate.replaceAll("-", "")
     return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Fitting - Dada Fundi 👗")}&dates=${date}T070000Z/${date}T080000Z&details=${encodeURIComponent("Fitting na Dada Fundi, Dar es Salaam. Simu 0764073485")}`
   }
   const labelStyle = { fontWeight: 600, fontSize: 14, display: "block", marginBottom: 6 }
+  const errStyle = { color: "#ff3b30", fontSize: 12, display: "block", marginTop: 4 }
   const logo = "https://qtfvkqzawapgmhpahbxp.supabase.co/storage/v1/object/public/products/pic2.png"
   const cartCount = cart.reduce((s, i) => s + i.qty, 0)
 
   return (
     <div style={{ minHeight: "100vh", backgroundImage: `url("${logo}")`, backgroundSize: 400, backgroundRepeat: "repeat", backgroundAttachment: "fixed", backgroundPosition: "center" }}>
       <div style={{ background: "rgba(250,246,242,0.95)", minHeight: "100vh" }}>
-        <style>{`
+        <style dangerouslySetInnerHTML={{ __html: `
           @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
           :root{--bg-ivory:#FAF6F2;--surface-card:#FFF;--burgundy:#5A1324;--burgundy-dark:#240B14;--rose-gradient:linear-gradient(160deg,#6E1D31 0%,#3E101D 60%,#240B14 100%);--gold:#D4AF37;--gold-soft:#F3D58D;--blush:#F3D5DC;--ink:#240B14;--muted:#6B555B;--radius-card:16px;--shadow-card:0 10px 28px rgba(36,11,20,.08)}
           *{box-sizing:border-box} body{margin:0;background:var(--bg-ivory);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif}
@@ -121,13 +116,13 @@ export default function Home() {
           .anim-fade{animation:fadeUp .8s ease both}.anim-float{animation:floaty 3.5s ease-in-out infinite}
           .anim-sparkle{display:inline-block;animation:sparkle 1.6s ease-in-out infinite}
           .marquee-track{display:flex;gap:50px;white-space:nowrap;width:max-content;animation:marquee 20s linear infinite}
-          .site-header{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:rgba(36,11,20,.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(212,175,55,.25)}
-          .brand-lockup{display:flex;align-items:center;gap:10px;text-decoration:none;color:#FFF;min-width:0}
-          .brand-lockup img{width:38px;height:38px;border-radius:999px;object-fit:cover;border:1.5px solid var(--gold);background:#fff}
-          .brand-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.15rem;font-weight:700;letter-spacing:.04em;white-space:nowrap;line-height:1}
-          .brand-sub{font-size:9px;color:var(--gold-soft);letter-spacing:2px;white-space:nowrap}
-          .header-actions{display:flex;align-items:center;gap:8px}
-          .icon-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:999px;border:1px solid rgba(243,213,141,.35);background:rgba(255,255,255,.08);color:var(--gold-soft);cursor:pointer;text-decoration:none;font-size:15px;transition:all .3s}
+          .site-header{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:rgba(36,11,20,.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(212,175,55,.25)}
+          .brand-lockup{display:flex;align-items:center;gap:8px;text-decoration:none;color:#FFF;min-width:0}
+          .brand-lockup img{width:38px;height:38px;border-radius:999px;object-fit:cover;border:1.5px solid var(--gold);background:#fff;flex-shrink:0}
+          .brand-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.1rem;font-weight:700;letter-spacing:.04em;white-space:nowrap;line-height:1}
+          .brand-sub{font-size:8px;color:var(--gold-soft);letter-spacing:1.5px;white-space:nowrap}
+          .header-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+          .icon-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;border:1px solid rgba(243,213,141,.35);background:rgba(255,255,255,.08);color:var(--gold-soft);cursor:pointer;text-decoration:none;font-size:14px;transition:all .3s}
           .icon-btn:hover{transform:translateY(-2px) scale(1.06);background:rgba(212,175,55,.25)}
           .badge-count{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--gold);color:var(--burgundy-dark);font-size:.7rem;font-weight:700;display:grid;place-items:center}
           .hero{background:var(--rose-gradient);color:#FFF;padding:44px 18px 48px;text-align:center}
@@ -157,57 +152,30 @@ export default function Home() {
           @media(min-width:640px){.fitting-grid .two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fitting-grid .three-col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
           .fitting-grid input,.fitting-grid select,.fitting-grid textarea{width:100%;padding:11px 13px;border-radius:12px;border:1px solid rgba(90,19,36,.22);background:#FFF;color:var(--ink);font:inherit}
           .fitting-grid input:focus,.fitting-grid select:focus,.fitting-grid textarea:focus{outline:none;border-color:var(--burgundy);box-shadow:0 0 0 3px rgba(212,175,55,.32)}
-          .whatsapp-float{position:fixed;right:16px;bottom:16px;z-index:50;width:54px;height:54px;border-radius:999px;display:grid;place-items:center;background:#25D366;color:#FFF;font-size:26px;text-decoration:none;box-shadow:0 10px 24px rgba(37,211,102,.38);animation:waPulse 2.4s infinite,floaty 2.5s ease-in-out infinite}
+          .whatsapp-float{position:fixed;right:16px;bottom:16px;z-index:50;width:54px;height:54px;border-radius:999px;display:grid;place-items:center;background:#25D366;color:#FFF;text-decoration:none;box-shadow:0 10px 24px rgba(37,211,102,.38);animation:waPulse 2.4s infinite,floaty 2.5s ease-in-out infinite}
           .zoom-img{animation:zoomIn .3s ease}@keyframes zoomIn{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
           h2.section-title{font-family:'Cormorant Garamond',Georgia,serif}
-        `}</style>
+        ` }} />
 
         <div style={{ background: "var(--burgundy)", color: "#fff", overflow: "hidden", padding: "8px 0" }}>
           <div className="marquee-track">{[1,2].map(i => <span key={i} style={{ fontWeight: 600, fontSize: 13 }}>👗 Karibu Dada Fundi ✨ &nbsp; Pima • Shona • Ng'aa ✨ &nbsp; Harusi • Send Off • Kitchen Party 💃 &nbsp; Book Fitting Leo 📏 &nbsp; Buruta Picha Kuzungusha 🔄 &nbsp;</span>)}</div>
         </div>
-
-        {todaysFittings.length > 0 && <div style={{ background: "#ff3b30", color: "#fff", padding: "12px 20px", textAlign: "center", fontWeight: "bold" }}>🔔 LEO UNA FITTING {todaysFittings.length} - {todaysFittings.map(b => b.name).join(", ")}</div>}
 
         <header className="site-header">
           <a className="brand-lockup" href="#">
             <img className="anim-float" src={logo} alt="Dada Fundi" />
             <span><span className="brand-title">DADA <span style={{ color: "var(--gold-soft)" }}>FUNDI</span></span><br /><span className="brand-sub">JUJU STITCHES & DESIGNS</span></span>
           </a>
-        <div className="header-actions">
-  <button
-    onClick={() => document.getElementById("footer").scrollIntoView({ behavior: "smooth" })}
-    style={{ background: "linear-gradient(135deg,var(--gold-soft),var(--gold))", color: "var(--burgundy-dark)", border: "none", padding: "9px 14px", borderRadius: 999, fontWeight: 700, fontSize: 13, cursor: "pointer", whiteSpace: "nowrap", transition: "all .3s", fontFamily: "inherit" }}
-    onMouseEnter={e => e.currentTarget.style.transform = "translateY(-2px) scale(1.04)"}
-    onMouseLeave={e => e.currentTarget.style.transform = "none"}
-  >
-    🌐 Mitandao Yetu
-  </button>
-  <button className="icon-btn" onClick={() => document.getElementById("booking").scrollIntoView({ behavior: "smooth" })} title="Book Fitting">📅</button>
-  <button className="icon-btn" onClick={() => setShowCart(true)} title="Uliyochagua">❤️{cartCount > 0 && <span className="badge-count">{cartCount}</span>}</button>
-</div>
+          <div className="header-actions">
+            <button onClick={() => document.getElementById("footer").scrollIntoView({ behavior: "smooth" })} style={{ background: "linear-gradient(135deg,var(--gold-soft),var(--gold))", color: "var(--burgundy-dark)", border: "none", padding: "5px 8px", borderRadius: 999, fontWeight: 700, fontSize: 10, cursor: "pointer", whiteSpace: "nowrap", fontFamily: "inherit", lineHeight: 1 }}>🌐mitandao yetu</button>
+            <button className="icon-btn" onClick={() => document.getElementById("booking").scrollIntoView({ behavior: "smooth" })}>📅</button>
+            <button className="icon-btn" onClick={() => setShowCart(true)}>❤️{cartCount > 0 && <span className="badge-count">{cartCount}</span>}</button>
+          </div>
         </header>
 
         <div style={{ padding: "14px 18px 0", maxWidth: 1200, margin: "0 auto" }}>
-          <input placeholder="🔍 Tafuta gauni..." value={search} onChange={e => setSearch(e.target.value)} style={{ width: "100%", padding: "12px 18px", borderRadius: 999, border: "1px solid rgba(90,19,36,.22)", outline: "none", font: "inherit", background: "#fff" }} />
+          <input placeholder="🔍 Tafuta gauni..." value={search} maxLength={50} onChange={e => setSearch(e.target.value)} style={{ width: "100%", padding: "12px 18px", borderRadius: 999, border: "1px solid rgba(90,19,36,.22)", outline: "none", font: "inherit", background: "#fff" }} />
         </div>
-
-        {showAdmin && (
-          <div className="anim-fade" style={{ maxWidth: 1100, margin: "20px auto", background: "#fff", borderRadius: 20, padding: 24, boxShadow: "var(--shadow-card)" }}>
-            <h2 className="section-title">🔐 Bookings Zangu</h2>
-            {bookings.map(b => { const remaining = (b.total_amount || 0) - (b.amount_paid || 0); return (
-              <div key={b.id} style={{ border: "1px solid #eee", borderRadius: 16, padding: 16, marginBottom: 14, background: b.fitting_date === todayStr ? "#fff0f0" : "#fff" }}>
-                <b>{b.name}</b> • {b.phone}<br /><span style={{ color: "var(--muted)", fontSize: 13 }}>{b.dress_type} • 📏 {b.fitting_date} {b.fitting_time} • 🎉 {b.event_date}</span>
-                <div style={{ display: "flex", gap: 8, marginTop: 12, flexWrap: "wrap", alignItems: "center" }}>
-                  <span>Jumla:</span><input type="number" defaultValue={b.total_amount || 0} id={`total-${b.id}`} style={{ width: 100, padding: 8, borderRadius: 8, border: "1px solid #ddd" }} />
-                  <span>Amelipa:</span><input type="number" defaultValue={b.amount_paid || 0} id={`paid-${b.id}`} style={{ width: 100, padding: 8, borderRadius: 8, border: "1px solid #ddd" }} />
-                  <span style={{ fontWeight: "bold", color: remaining <= 0 && b.total_amount > 0 ? "green" : "red" }}>{b.payment_status} • Inabaki: {remaining.toLocaleString()}</span>
-                  <button className="btn-dark" onClick={() => updatePayment(b.id, Number(document.getElementById(`paid-${b.id}`).value), Number(document.getElementById(`total-${b.id}`).value))} style={{ background: "var(--burgundy-dark)", color: "#fff", border: "none", padding: "8px 16px", borderRadius: 20 }}>Save 💰</button>
-                  <button className="btn-dark" onClick={() => sendReminder(b)} style={{ background: "#25D366", color: "#fff", border: "none", padding: "8px 16px", borderRadius: 20 }}>🔔 Kumbusho</button>
-                  <button onClick={() => supabase.from("bookings").delete().eq("id", b.id).then(loadBookings)} style={{ background: "none", border: "none", cursor: "pointer" }}>🗑️</button>
-                </div>
-              </div>) })}
-          </div>
-        )}
 
         <section className="hero">
           <div className="hero-eyebrow anim-fade"><span className="anim-sparkle">✨</span> Juju Stitches & Designs <span className="anim-sparkle">✨</span></div>
@@ -252,23 +220,35 @@ export default function Home() {
           {bookingDone ? (
             <div style={{ background: "#e6ffe9", padding: 22, borderRadius: 16, textAlign: "center" }}>
               <h3>✅ Asante {name}!</h3><p>Fitting: <b>{fittingDate} Saa {fittingTime}</b> • Shughuli: <b>{eventDate}</b></p>
-              <a href={calendarLink(lastBooking)} target="_blank" style={{ display: "inline-block", background: "var(--burgundy-dark)", color: "#fff", padding: "12px 24px", borderRadius: 999, textDecoration: "none", fontWeight: 700, margin: 6 }}>📅 Weka Kumbusho Calendar</a>
+              <a href={calendarLink()} target="_blank" style={{ display: "inline-block", background: "var(--burgundy-dark)", color: "#fff", padding: "12px 24px", borderRadius: 999, textDecoration: "none", fontWeight: 700, margin: 6 }}>📅 Weka Kumbusho Calendar</a>
               <br /><button className="btn-gold" onClick={() => setBookingDone(false)} style={{ marginTop: 10 }}>Book Mwingine</button>
             </div>
           ) : (
-            <form className="fitting-grid" onSubmit={submitBooking}>
+            <form className="fitting-grid" onSubmit={submitBooking} noValidate>
               <div className="two-col">
-                <div><label style={labelStyle}>👩 Jina Lako *</label><input value={name} onChange={e => setName(e.target.value)} placeholder="Neema Mushi" /></div>
-                <div><label style={labelStyle}>📞 Simu / WhatsApp *</label><input value={phone} onChange={e => setPhone(e.target.value)} placeholder="0764 000 000" /></div>
+                <div><label style={labelStyle}>👩 Jina Lako *</label>
+                  <input value={name} maxLength={50} autoComplete="name" placeholder="Neema Mushi" onChange={e => { setName(e.target.value.replace(/[^A-Za-zÀ-ÿ' ]/g, "")); setErrors({ ...errors, name: "" }) }} style={errors.name ? { borderColor: "#ff3b30" } : {}} />
+                  {errors.name && <small style={errStyle}>{errors.name}</small>}</div>
+                <div><label style={labelStyle}>📞 Simu / WhatsApp *</label>
+                  <input type="tel" inputMode="tel" value={phone} maxLength={13} autoComplete="tel" placeholder="0764 073 485" onChange={e => { setPhone(e.target.value.replace(/[^0-9+]/g, "")); setErrors({ ...errors, phone: "" }) }} style={errors.phone ? { borderColor: "#ff3b30" } : {}} />
+                  {errors.phone && <small style={errStyle}>{errors.phone}</small>}</div>
               </div>
-              <div><label style={labelStyle}>👗 Aina ya Gauni</label><select value={dressType} onChange={e => setDressType(e.target.value)}><option>Harusi</option><option>Send Off</option><option>Kitchen Party</option><option>Mitoko</option><option>Mwingine</option></select></div>
+              <div><label style={labelStyle}>👗 Aina ya Gauni</label>
+                <select value={dressType} onChange={e => setDressType(e.target.value)}><option>Harusi</option><option>Send Off</option><option>Kitchen Party</option><option>Mitoko</option><option>Mwingine</option></select></div>
               <div className="three-col">
-                <div><label style={labelStyle}>📏 Fitting *</label><input type="date" value={fittingDate} onChange={e => setFittingDate(e.target.value)} /></div>
-                <div><label style={labelStyle}>🕐 Saa</label><input type="time" value={fittingTime} onChange={e => setFittingTime(e.target.value)} /></div>
-                <div><label style={labelStyle}>🎉 Shughuli *</label><input type="date" value={eventDate} onChange={e => setEventDate(e.target.value)} /></div>
+                <div><label style={labelStyle}>📏 Fitting *</label>
+                  <input type="date" min={todayStr} value={fittingDate} onChange={e => { setFittingDate(e.target.value); setErrors({ ...errors, fittingDate: "" }) }} style={errors.fittingDate ? { borderColor: "#ff3b30" } : {}} />
+                  {errors.fittingDate && <small style={errStyle}>{errors.fittingDate}</small>}</div>
+                <div><label style={labelStyle}>🕐 Saa</label>
+                  <input type="time" min="08:00" max="19:00" value={fittingTime} onChange={e => { setFittingTime(e.target.value); setErrors({ ...errors, fittingTime: "" }) }} style={errors.fittingTime ? { borderColor: "#ff3b30" } : {}} />
+                  {errors.fittingTime && <small style={errStyle}>{errors.fittingTime}</small>}</div>
+                <div><label style={labelStyle}>🎉 Shughuli *</label>
+                  <input type="date" min={fittingDate || todayStr} value={eventDate} onChange={e => { setEventDate(e.target.value); setErrors({ ...errors, eventDate: "" }) }} style={errors.eventDate ? { borderColor: "#ff3b30" } : {}} />
+                  {errors.eventDate && <small style={errStyle}>{errors.eventDate}</small>}</div>
               </div>
-              <div><label style={labelStyle}>💬 Maelezo</label><textarea style={{ height: 70 }} value={notes} onChange={e => setNotes(e.target.value)} placeholder="Rangi, vipimo maalum..." /></div>
-              <button className="btn-main" type="submit" style={{ background: "var(--rose-gradient)", color: "var(--gold-soft)", border: "1px solid rgba(212,175,55,.5)", padding: 16, borderRadius: 14, fontWeight: 700, fontSize: 16 }}>Tuma Booking kwa WhatsApp 💬</button>
+              <div><label style={labelStyle}>💬 Maelezo <span style={{ color: "#999", fontWeight: 400 }}>({notes.length}/300)</span></label>
+                <textarea maxLength={300} style={{ height: 70 }} value={notes} onChange={e => setNotes(e.target.value)} placeholder="Rangi, vipimo maalum..." /></div>
+              <button className="btn-main" type="submit" disabled={submitting} style={{ background: "var(--rose-gradient)", color: "var(--gold-soft)", border: "1px solid rgba(212,175,55,.5)", padding: 16, borderRadius: 14, fontWeight: 700, fontSize: 16, opacity: submitting ? .6 : 1 }}>{submitting ? "Inatuma... ⏳" : "Tuma Booking kwa WhatsApp 💬"}</button>
             </form>
           )}
         </div>
@@ -307,56 +287,21 @@ export default function Home() {
         <a href="https://wa.me/255764073485" target="_blank" className="whatsapp-float" title="WhatsApp"><WhatsAppIcon /></a>
 
         <footer id="footer" style={{ background: "var(--burgundy-dark)", color: "#fff", padding: "36px 24px 30px", textAlign: "center", borderTop: "1px solid rgba(212,175,55,.3)" }}>
-  <img className="anim-float" src={logo} style={{ width: 72, height: 72, borderRadius: "50%", objectFit: "cover", background: "#fff", padding: 3, marginBottom: 10, border: "1.5px solid var(--gold)" }} />
-
-  <div className="rating-stars"><span className="anim-sparkle">★★★★★</span></div>
-
-  <p style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 26, margin: "8px 0 2px", lineHeight: 1.1 }}>
-    Dada <span style={{ color: "var(--gold-soft)" }}>Fundi</span>
-  </p>
-  <p style={{ color: "var(--gold-soft)", fontSize: 11, letterSpacing: 3, margin: "0 0 14px" }}>JUJU STITCHES & DESIGNS</p>
-
-  {/* Social Icons */}
-  <div style={{ display: "flex", gap: 12, justifyContent: "center", margin: "16px 0" }}>
-    <a href="https://instagram.com/jujustitches_" target="_blank" title="Instagram @jujustitches_"
-      style={{ width: 46, height: 46, borderRadius: "50%", display: "grid", placeItems: "center", color: "#fff", textDecoration: "none", background: "linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)", border: "1px solid rgba(212,175,55,.5)", transition: "all .3s" }}
-      onMouseEnter={e => e.currentTarget.style.transform = "translateY(-4px) scale(1.1)"}
-      onMouseLeave={e => e.currentTarget.style.transform = "none"}>
-      <InstagramIcon size={22} />
-    </a>
-
-    <a href="https://www.facebook.com/share/18wsNvpi6f/?mibextid=wwXIfr" target="_blank" title="Facebook"
-      style={{ width: 46, height: 46, borderRadius: "50%", display: "grid", placeItems: "center", color: "#fff", textDecoration: "none", background: "#1877F2", border: "1px solid rgba(212,175,55,.5)", transition: "all .3s" }}
-      onMouseEnter={e => e.currentTarget.style.transform = "translateY(-4px) scale(1.1)"}
-      onMouseLeave={e => e.currentTarget.style.transform = "none"}>
-      <FacebookIcon size={22} />
-    </a>
-
-    <a href="https://www.tiktok.com/@jujustitches_" target="_blank" title="TikTok @jujustitches_"
-      style={{ width: 46, height: 46, borderRadius: "50%", display: "grid", placeItems: "center", color: "#fff", textDecoration: "none", background: "#000", border: "1px solid rgba(212,175,55,.5)", transition: "all .3s" }}
-      onMouseEnter={e => e.currentTarget.style.transform = "translateY(-4px) scale(1.1)"}
-      onMouseLeave={e => e.currentTarget.style.transform = "none"}>
-      <TikTokIcon size={20} />
-    </a>
-
-    <a href="https://wa.me/255764073485" target="_blank" title="WhatsApp 0764 073 485"
-      style={{ width: 46, height: 46, borderRadius: "50%", display: "grid", placeItems: "center", color: "#fff", textDecoration: "none", background: "#25D366", border: "1px solid rgba(212,175,55,.5)", transition: "all .3s" }}
-      onMouseEnter={e => e.currentTarget.style.transform = "translateY(-4px) scale(1.1)"}
-      onMouseLeave={e => e.currentTarget.style.transform = "none"}>
-      <WhatsAppIcon size={22} />
-    </a>
-  </div>
-
-  <p style={{ color: "var(--blush)", fontSize: 14, margin: "6px 0" }}>@jujustitches_ • 0764 073 485</p>
-  <p style={{ opacity: .65, fontSize: 13, margin: "6px 0 16px" }}>Tunashona Nguo za Harusi, Send Off, Kitchen Party na Mitoko Mingine</p>
-
-  <button onClick={() => { const p = prompt("Password ya Dada Fundi:"); if (p === "dada1234") setShowAdmin(!showAdmin); else if (p) alert("Password si sahihi") }}
-    style={{ background: "none", border: "1px solid #554", color: "#aa9", padding: "6px 14px", borderRadius: 999, cursor: "pointer", fontSize: 12 }}>
-    🔐 My Bookings
-  </button>
-
-  <p style={{ opacity: .4, fontSize: 11, marginTop: 18 }}>© {new Date().getFullYear()} Dada Fundi • Juju Stitches & Designs</p>
-</footer>
+          <img className="anim-float" src={logo} style={{ width: 72, height: 72, borderRadius: "50%", objectFit: "cover", background: "#fff", padding: 3, marginBottom: 10, border: "1.5px solid var(--gold)" }} />
+          <div className="rating-stars"><span className="anim-sparkle">★★★★★</span></div>
+          <p style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 26, margin: "8px 0 2px", lineHeight: 1.1 }}>Dada <span style={{ color: "var(--gold-soft)" }}>Fundi</span></p>
+          <p style={{ color: "var(--gold-soft)", fontSize: 11, letterSpacing: 3, margin: "0 0 14px" }}>JUJU STITCHES & DESIGNS</p>
+          <div style={{ display: "flex", gap: 12, justifyContent: "center", margin: "16px 0" }}>
+            <a href="https://instagram.com/jujustitches_" target="_blank" title="Instagram @jujustitches_" style={{ width: 46, height: 46, borderRadius: "50%", display: "grid", placeItems: "center", color: "#fff", textDecoration: "none", background: "linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)", border: "1px solid rgba(212,175,55,.5)" }}><InstagramIcon /></a>
+            <a href="https://www.facebook.com/share/18wsNvpi6f/?mibextid=wwXIfr" target="_blank" title="Facebook" style={{ width: 46, height: 46, borderRadius: "50%", display: "grid", placeItems: "center", color: "#fff", textDecoration: "none", background: "#1877F2", border: "1px solid rgba(212,175,55,.5)" }}><FacebookIcon /></a>
+            <a href="https://www.tiktok.com/@jujustitches_" target="_blank" title="TikTok @jujustitches_" style={{ width: 46, height: 46, borderRadius: "50%", display: "grid", placeItems: "center", color: "#fff", textDecoration: "none", background: "#000", border: "1px solid rgba(212,175,55,.5)" }}><TikTokIcon /></a>
+            <a href="https://wa.me/255764073485" target="_blank" title="WhatsApp 0764 073 485" style={{ width: 46, height: 46, borderRadius: "50%", display: "grid", placeItems: "center", color: "#fff", textDecoration: "none", background: "#25D366", border: "1px solid rgba(212,175,55,.5)" }}><WhatsAppIcon /></a>
+          </div>
+          <p style={{ color: "var(--blush)", fontSize: 14, margin: "6px 0" }}>@jujustitches_ • 0764 073 485</p>
+          <p style={{ opacity: .65, fontSize: 13, margin: "6px 0 16px" }}>Tunashona Nguo za Harusi, Send Off, Kitchen Party na Mitoko Mingine</p>
+          <a href="/admin" style={{ border: "1px solid #554", color: "#aa9", padding: "6px 14px", borderRadius: 999, fontSize: 12, textDecoration: "none" }}>🔐 Admin</a>
+          <p style={{ opacity: .4, fontSize: 11, marginTop: 18 }}>© {new Date().getFullYear()} Dada Fundi • Juju Stitches & Designs</p>
+        </footer>
       </div>
     </div>
   )
