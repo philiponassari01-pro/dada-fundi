@@ -43,7 +43,7 @@ export default function Home() {
   const c = (key, fallback) => content[`${key}_${lang}`] || fallback
   const [products, setProducts] = useState([]); const [cart, setCart] = useState([])
   const [cat, setCat] = useState("All"); const [search, setSearch] = useState("")
-  const [showCart, setShowCart] = useState(false); const [selected, setSelected] = useState(null)
+  const [showCart, setShowCart] = useState(false); const [selected, setSelected] = useState(null); const [showTips, setShowTips] = useState(false)
   const [savedIds, setSavedIds] = useState([]); const [savedReady, setSavedReady] = useState(false); const [showSaved, setShowSaved] = useState(false); const [menuOpen, setMenuOpen] = useState(false)
   const [name, setName] = useState(""); const [phone, setPhone] = useState(""); const [email, setEmail] = useState("")
   const [dressType, setDressType] = useState("Harusi"); const [fittingDate, setFittingDate] = useState("")
@@ -228,6 +228,13 @@ export default function Home() {
         .fitting-grid input[type="date"],.fitting-grid input[type="time"]{cursor:pointer;min-height:48px}
         .fitting-grid input:focus,.fitting-grid select:focus,.fitting-grid textarea:focus{outline:none;border-color:var(--burgundy);box-shadow:0 0 0 3px rgba(185,149,91,.3)}
         .whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:50;width:58px;height:58px;border-radius:999px;display:grid;place-items:center;background:#25D366;color:#FFF;text-decoration:none;box-shadow:0 10px 24px rgba(37,211,102,.38);animation:waPulse 2.4s infinite}
+        .tips-float{position:fixed;left:22px;bottom:22px;z-index:50;width:52px;height:52px;border-radius:999px;border:1px solid rgba(229,209,170,.6);display:grid;place-items:center;background:#38242B;color:#EAD8B4;font-size:24px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(33,21,26,.35)}
+        .tips-backdrop{position:fixed;inset:0;background:rgba(25,14,18,.55);z-index:90;display:flex;align-items:flex-end;justify-content:center;padding:16px}
+        .tips-card{background:#FFFDF9;width:min(460px,100%);max-height:88dvh;overflow:auto;border-radius:18px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.3);animation:fadeUp .35s ease both}
+        .tips-card h3{font-family:'Cormorant Garamond',serif;font-size:30px;margin:0;color:#302326}
+        .tips-list{display:grid;gap:12px;margin:14px 0 0;padding:0;list-style:none}
+        .tips-list li{display:flex;gap:12px;align-items:flex-start;line-height:1.55;font-size:14px}
+        .tips-icon{flex-shrink:0;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#F3E7D3;font-size:18px}
         .zoom-img{animation:fadeUp .3s ease}
         .drawer-backdrop{position:fixed;inset:0;background:rgba(25,14,18,.52);z-index:68}
         .saved-drawer{position:fixed;right:0;top:0;height:100dvh;width:min(420px,92vw);overflow:auto;background:#FFFDF9;z-index:69;padding:22px;box-shadow:-15px 0 45px rgba(0,0,0,.18)}
@@ -260,6 +267,8 @@ export default function Home() {
           .mobile-actionbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:46px;border:0;background:transparent;color:#F8EEE6;font:600 9px 'Plus Jakarta Sans';letter-spacing:.07em}
           .mobile-actionbar button span:first-child{font-size:19px;color:var(--gold-soft)}
           .whatsapp-float{right:13px;bottom:78px;width:50px;height:50px}
+          .tips-float{left:13px;bottom:78px;width:48px;height:48px}
+          .tips-backdrop{align-items:center}
           footer#footer{padding-bottom:98px}
         }
         @media(max-width:370px){.atelier-grid{grid-template-columns:1fr}.atelier-card:last-child{grid-column:auto}.hero h1{font-size:2.9rem}.brand-sub{display:none}}
@@ -421,6 +430,27 @@ export default function Home() {
                 <button onClick={() => { addToCart(p); setShowSaved(false); setShowCart(true) }} style={{ marginTop: 8, border: 0, background: "#4A2630", color: "#fff", padding: "8px 11px", borderRadius: 2, cursor: "pointer" }}>{t.askDress}</button></div>
               <button onClick={() => toggleSaved(p)} style={{ border: 0, background: "transparent", color: "#8C2943", fontSize: 20, cursor: "pointer" }}>♥</button></div>)}
         </aside></>}
+
+      <button className="tips-float" aria-label={lang === "sw" ? "Msaada" : "Help"} onClick={() => setShowTips(true)}>?</button>
+      {showTips && (
+        <div className="tips-backdrop" onClick={() => setShowTips(false)}>
+          <div className="tips-card" onClick={e => e.stopPropagation()}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <h3>{lang === "sw" ? "Jinsi ya Kutumia" : "How to Use"}</h3>
+              <button onClick={() => setShowTips(false)} aria-label="Close" style={{ border: 0, background: "transparent", fontSize: 24, cursor: "pointer" }}>×</button>
+            </div>
+            <ul className="tips-list">
+              <li><span className="tips-icon">👆</span>{lang === "sw" ? "Buruta picha ya gauni kuizungusha, au bonyeza Spin. Ukibonyeza Stop inarudi kama ilivyokuwa." : "Drag a dress picture to rotate it, or tap Spin. Tap Stop and it returns to normal."}</li>
+              <li><span className="tips-icon">♡</span>{lang === "sw" ? "Gusa moyo kuhifadhi design unayoipenda, utaziona kwenye Hifadhi." : "Tap the heart to save a design you like. Find them under Saved."}</li>
+              <li><span className="tips-icon">❤️</span>{lang === "sw" ? "Bonyeza Napenda Hii kuweka gauni kwenye chaguo lako." : "Tap I Like This to add a dress to your choices."}</li>
+              <li><span className="tips-icon">📅</span>{lang === "sw" ? "Panga Miadi: jaza jina, WhatsApp au email, tarehe na saa ya miadi." : "Arrange an appointment: add your name, WhatsApp or email, date and time."}</li>
+              <li><span className="tips-icon">🌐</span>{lang === "sw" ? "Bonyeza EN juu kubadilisha lugha kwenda English." : "Tap SW at the top to change the language to Kiswahili."}</li>
+              <li><span className="tips-icon">💬</span>{lang === "sw" ? "WhatsApp ya kijani ni ya kuuliza moja kwa moja." : "The green WhatsApp button is for asking us directly."}</li>
+            </ul>
+            <button className="btn-gold" onClick={() => setShowTips(false)} style={{ width: "100%", marginTop: 20, minWidth: 0 }}>{lang === "sw" ? "NIMELEWA ✓" : "GOT IT ✓"}</button>
+          </div>
+        </div>
+      )}
 
       <nav className="mobile-actionbar"><button onClick={() => scrollTo("booking")}><span>◷</span><span>{lang === "sw" ? "MIADI" : "APPOINTMENT"}</span></button><button onClick={() => setShowSaved(true)}><span>♡{savedIds.length > 0 ? ` ${savedIds.length}` : ""}</span><span>{lang === "sw" ? "HIFADHI" : "SAVED"}</span></button></nav>
       <a href="https://wa.me/255764073485" target="_blank" rel="noreferrer" className="whatsapp-float" aria-label="WhatsApp Dada Fundi"><WhatsAppIcon /></a>
