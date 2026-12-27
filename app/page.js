@@ -38,6 +38,7 @@ function DressMedia({ product, alt, height }) {
     </div>
   )
 }
+
 function HeroSlideshow({ slides, products, fallback, logo }) {
   const heroList = (slides || []).map(s => ({
     img: s.media_type === "img" ? s.media_url : null,
@@ -72,8 +73,8 @@ const TikTokIcon = () => (<svg width="18" height="18" viewBox="0 0 24 24" fill="
 const WhatsAppIcon = () => (<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z" /></svg>)
 
 const TEXT = {
-  sw: { about:"About", gallery:"Gallery", bookings:"Miadi", contact:"Contact", search:"Tafuta gauni au occasion...", hero1:"Uzuri", hero2:"Unaoshonwa", hero3:"Kwa Ajili Yako.", heroSub:"Mavazi ya kipekee, yaliyobuniwa kwa ustadi na kushonwa kwa upendo.", fittingBtn:"PANGA MIADI", signature:"Ubunifu wako. Mshono wetu. Uzuri wako.", edit:"THE DADA FUNDI EDIT", editTitle:"Ubunifu unaokutambulisha.", editSub:"Chagua muonekano unaoendana na siku yako.", drag:"Swipe kuona picha na video zaidi", like:"Napenda Hii +", loading:"Tunapakia mavazi...", empty:"Hakuna design iliyolingana na utafutaji wako.", storyTitle:"Kila mshono una hadithi yake.", story1:"Dada Fundi ni atelier ya ubunifu na ushonaji inayokusaidia kuvaa kwa kujiamini kwenye siku zako za kipekee.", story2:"Kuanzia Harusi na Send Off hadi Kitchen Party na mitoko, tunaanza kwa kusikiliza unachotaka.", talk:"ZUNGUMZA NA FUNDI ↗", bookTitle:"Panga Miadi Yako", bookSub:"Jaza fomu. Weka email au WhatsApp, angalau moja.", name:"Jina Lako *", whatsapp:"WhatsApp", email:"Email", contactHint:"Jaza angalau moja: WhatsApp au Email", dress:"Aina ya Gauni", fitting:"Tarehe ya Miadi *", time:"Saa ya Miadi", event:"Shughuli *", notes:"Maelezo", send:"Tuma Miadi", sending:"Inatuma...", saved:"Ulizohifadhi", noSaved:"Bado hujahifadhi design. Gusa moyo kwenye gauni unalolipenda.", chosen:"Uliyochagua", noChosen:"Bado hujachagua gauni.", askWa:"Uliza kwa WhatsApp", saveDesign:"♡ Hifadhi Design", savedDesign:"♥ Imehifadhiwa, Ondoa", addChosen:"Napenda Hii, Weka Kwenye Chaguo", askDress:"Uliza kuhusu gauni", reminder:"Weka Reminder Dakika 30 Kabla", thanks:"Asante", bookAgain:"Panga Miadi Nyingine", appointment:"Miadi", remove:"Ondoa" },
-  en: { about:"About", gallery:"Gallery", bookings:"Appointments", contact:"Contact", search:"Search a dress or occasion...", hero1:"Beauty", hero2:"Tailored", hero3:"Just For You.", heroSub:"Unique garments, designed with skill and sewn with love.", fittingBtn:"ARRANGE APPOINTMENT", signature:"Your design. Our stitch. Your beauty.", edit:"THE DADA FUNDI EDIT", editTitle:"Design that expresses you.", editSub:"Choose a look that suits your day.", drag:"Swipe to see more pictures and videos", like:"I Like This +", loading:"Loading dresses...", empty:"No design matches your search.", storyTitle:"Every stitch has its story.", story1:"Dada Fundi is a design and tailoring atelier that helps you dress with confidence on your special days.", story2:"From weddings and send-offs to kitchen parties and outings, we start by listening to what you want.", talk:"TALK TO THE TAILOR ↗", bookTitle:"Arrange Your Appointment", bookSub:"Fill the form. Add email or WhatsApp, at least one.", name:"Your Name *", whatsapp:"WhatsApp", email:"Email", contactHint:"Fill at least one: WhatsApp or Email", dress:"Dress Type", fitting:"Appointment Date *", time:"Appointment Time", event:"Event *", notes:"Notes", send:"Send Appointment", sending:"Sending...", saved:"Saved Designs", noSaved:"You have not saved a design yet. Tap the heart on a dress you like.", chosen:"Your Choices", noChosen:"You have not chosen a dress yet.", askWa:"Ask on WhatsApp", saveDesign:"♡ Save Design", savedDesign:"♥ Saved, Remove", addChosen:"I Like This, Add to Choices", askDress:"Ask about this dress", reminder:"Set Reminder 30 Minutes Before", thanks:"Thank you", bookAgain:"Arrange Another Appointment", appointment:"Appointment", remove:"Remove" }
+  sw: { about:"About", gallery:"Gallery", bookings:"Miadi", contact:"Contact", search:"Tafuta gauni au occasion...", hero1:"Uzuri", hero2:"Unaoshonwa", hero3:"Kwa Ajili Yako.", heroSub:"Mavazi ya kipekee, yaliyobuniwa kwa ustadi na kushonwa kwa upendo.", fittingBtn:"PANGA MIADI", signature:"Ubunifu wako. Mshono wetu. Uzuri wako.", edit:"THE DADA FUNDI EDIT", editTitle:"Ubunifu unaokutambulisha.", editSub:"Chagua muonekano unaoendana na siku yako.", drag:"Swipe kuona picha na video zaidi", like:"Napenda Hii +", loading:"Tunapakia mavazi...", empty:"Hakuna design iliyolingana na utafutaji wako.", storyTitle:"Kila mshono una hadithi yake.", story1:"Dada Fundi ni atelier ya ubunifu na ushonaji inayokusaidia kuvaa kwa kujiamini kwenye siku zako za kipekee.", story2:"Kuanzia Harusi na Send Off hadi Kitchen Party na mitoko, tunaanza kwa kusikiliza unachotaka.", talk:"ZUNGUMZA NA FUNDI ↗", bookTitle:"Panga Miadi Yako", bookSub:"Jaza fomu. Weka WhatsApp au Email, angalau moja. Kama huna WhatsApp, weka Email tu.", name:"Jina Lako *", whatsapp:"WhatsApp (kama unayo)", email:"Email (kama huna WhatsApp)", contactHint:"Jaza angalau moja: WhatsApp au Email", dress:"Aina ya Gauni", fitting:"Tarehe ya Miadi *", time:"Saa ya Miadi", event:"Shughuli *", notes:"Maelezo", send:"Tuma Miadi", sending:"Inatuma...", saved:"Ulizohifadhi", noSaved:"Bado hujahifadhi design. Gusa moyo kwenye gauni unalolipenda.", chosen:"Uliyochagua", noChosen:"Bado hujachagua gauni.", askWa:"Uliza kwa WhatsApp", askEmail:"Tuma kwa Email", saveDesign:"♡ Hifadhi Design", savedDesign:"♥ Imehifadhiwa, Ondoa", addChosen:"Napenda Hii, Weka Kwenye Chaguo", askDress:"Uliza kuhusu gauni", reminder:"Weka Reminder Dakika 30 Kabla", thanks:"Asante", bookAgain:"Panga Miadi Nyingine", appointment:"Miadi", remove:"Ondoa", contactWa:"Tutawasiliana nawe kwa WhatsApp.", contactEmail:"Miadi yako imepokelewa. Tutawasiliana nawe kwa email." },
+  en: { about:"About", gallery:"Gallery", bookings:"Appointments", contact:"Contact", search:"Search a dress or occasion...", hero1:"Beauty", hero2:"Tailored", hero3:"Just For You.", heroSub:"Unique garments, designed with skill and sewn with love.", fittingBtn:"ARRANGE APPOINTMENT", signature:"Your design. Our stitch. Your beauty.", edit:"THE DADA FUNDI EDIT", editTitle:"Design that expresses you.", editSub:"Choose a look that suits your day.", drag:"Swipe to see more pictures and videos", like:"I Like This +", loading:"Loading dresses...", empty:"No design matches your search.", storyTitle:"Every stitch has its story.", story1:"Dada Fundi is a design and tailoring atelier that helps you dress with confidence on your special days.", story2:"From weddings and send-offs to kitchen parties and outings, we start by listening to what you want.", talk:"TALK TO THE TAILOR ↗", bookTitle:"Arrange Your Appointment", bookSub:"Fill the form. Add WhatsApp or Email, at least one. If you have no WhatsApp, add Email only.", name:"Your Name *", whatsapp:"WhatsApp (if you have it)", email:"Email (if you have no WhatsApp)", contactHint:"Fill at least one: WhatsApp or Email", dress:"Dress Type", fitting:"Appointment Date *", time:"Appointment Time", event:"Event *", notes:"Notes", send:"Send Appointment", sending:"Sending...", saved:"Saved Designs", noSaved:"You have not saved a design yet. Tap the heart on a dress you like.", chosen:"Your Choices", noChosen:"You have not chosen a dress yet.", askWa:"Ask on WhatsApp", askEmail:"Send by Email", saveDesign:"♡ Save Design", savedDesign:"♥ Saved, Remove", addChosen:"I Like This, Add to Choices", askDress:"Ask about this dress", reminder:"Set Reminder 30 Minutes Before", thanks:"Thank you", bookAgain:"Arrange Another Appointment", appointment:"Appointment", remove:"Remove", contactWa:"We will contact you on WhatsApp.", contactEmail:"Your appointment has been received. We will contact you by email." }
 }
 
 export default function Home() {
@@ -89,18 +90,19 @@ export default function Home() {
   const [fittingTime, setFittingTime] = useState("10:00"); const [eventDate, setEventDate] = useState("")
   const [notes, setNotes] = useState(""); const [bookingDone, setBookingDone] = useState(false)
   const [errors, setErrors] = useState({}); const [submitting, setSubmitting] = useState(false); const [productsLoading, setProductsLoading] = useState(true)
+  const [heroSlides, setHeroSlides] = useState([])
 
   useEffect(() => { try { setSavedIds(JSON.parse(window.localStorage.getItem("dada-fundi-saved") || "[]")); setLang(window.localStorage.getItem("dada-fundi-lang") || "sw") } catch {} setSavedReady(true) }, [])
   useEffect(() => { if (savedReady) { try { window.localStorage.setItem("dada-fundi-saved", JSON.stringify(savedIds)); window.localStorage.setItem("dada-fundi-lang", lang) } catch {} } }, [savedIds, savedReady, lang])
   useEffect(() => { let active = true; supabase.from("products").select("id,name,cat,event,img,img2,img3,img4,img5,img6,img7,video_url,rating").order("id", { ascending: true }).then(({ data, error }) => { if (!active) return; if (error) console.error(error); setProducts(data || []); setProductsLoading(false) }); return () => { active = false } }, [])
   useEffect(() => { let active = true; supabase.from("site_content").select("content").eq("id", 1).single().then(({ data }) => { if (active && data?.content) setContent(data.content) }); return () => { active = false } }, [])
-const [heroSlides, setHeroSlides] = useState([])
-useEffect(() => {
-  let active = true
-  supabase.from("hero_slides").select("*").order("sort_order", { ascending: true }).order("id", { ascending: true })
-    .then(({ data }) => { if (active) setHeroSlides(data || []) })
-  return () => { active = false }
-}, [])
+  useEffect(() => {
+    let active = true
+    supabase.from("hero_slides").select("*").order("sort_order", { ascending: true }).order("id", { ascending: true })
+      .then(({ data }) => { if (active) setHeroSlides(data || []) })
+    return () => { active = false }
+  }, [])
+
   const whatsappMsg = encodeURIComponent(`Habari Dada Fundi! Napenda mavazi haya:\n${cart.map(i => `- ${i.name} (${i.event || i.cat || ""}) x${i.qty}`).join("\n")}\nNaomba maelezo zaidi.`)
   const pad = n => String(n).padStart(2, "0")
   const todayStr = `${new Date().getFullYear()}-${pad(new Date().getMonth()+1)}-${pad(new Date().getDate())}`
@@ -109,6 +111,7 @@ useEffect(() => {
   const openPicker = e => { try { e.currentTarget.showPicker?.() } catch {} }
   const stars = r => { const n = Math.min(5, Math.max(0, Number(r) || 5)); return "★".repeat(n) + "☆".repeat(5 - n) }
   const addToCart = p => { const f = cart.find(i => i.id === p.id); if (f) setCart(cart.map(i => i.id === p.id ? { ...i, qty: i.qty + 1 } : i)); else setCart([...cart, { ...p, qty: 1 }]) }
+  const chooseDress = p => { addToCart(p); setShowCart(true) }
   const toggleSaved = p => setSavedIds(ids => ids.includes(p.id) ? ids.filter(id => id !== p.id) : [...ids, p.id])
   const savedProducts = products.filter(p => savedIds.includes(p.id))
   const scrollTo = id => { setMenuOpen(false); document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }) }
@@ -146,8 +149,11 @@ useEffect(() => {
     const fullNotes = [valid.cleanEmail && `Email: ${valid.cleanEmail}`, notes.trim()].filter(Boolean).join(" | ").slice(0,300)
     const { error } = await supabase.from("bookings").insert([{ name: valid.cleanName, phone: phone255, dress_type: dressType, fitting_date: fittingDate, fitting_time: fittingTime, event_date: eventDate, notes: fullNotes, total_amount: 0, amount_paid: 0, payment_status: "Hajailipa" }])
     setSubmitting(false); if (error) { alert((lang === "sw" ? "Miadi imeshindikana: " : "Appointment failed: ") + error.message); return }
-    const msg = encodeURIComponent(`MIADI MPYA - DADA FUNDI\n\nJina: ${valid.cleanName}\nWhatsApp: ${phone255 || "-"}\nEmail: ${valid.cleanEmail || "-"}\nAina: ${dressType}\nTarehe ya Miadi: ${fittingDate} Saa ${fittingTime}\nShughuli: ${eventDate}\nMaelezo: ${notes.trim() || "-"}`)
-    window.open(`https://wa.me/255764073485?text=${msg}`, "_blank", "noopener,noreferrer"); setBookingDone(true)
+    if (phone255) {
+      const msg = encodeURIComponent(`MIADI MPYA - DADA FUNDI\n\nJina: ${valid.cleanName}\nWhatsApp: ${phone255}\nEmail: ${valid.cleanEmail || "-"}\nAina: ${dressType}\nTarehe ya Miadi: ${fittingDate} Saa ${fittingTime}\nShughuli: ${eventDate}\nMaelezo: ${notes.trim() || "-"}`)
+      window.open(`https://wa.me/255764073485?text=${msg}`, "_blank", "noopener,noreferrer")
+    }
+    setBookingDone(true)
   }
   const labelStyle = { fontWeight: 600, fontSize: 14, display: "block", marginBottom: 6 }
   const errStyle = { color: "#ff3b30", fontSize: 12, display: "block", marginTop: 4 }
@@ -162,20 +168,9 @@ useEffect(() => {
         @keyframes heroFade{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
         @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
         @keyframes waPulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.45)}50%{box-shadow:0 0 0 12px rgba(37,211,102,0)}}
-        .site-shell{background:var(--bg);min-height:100vh}.site-content{position:relative;z-index:1;min-height:100vh}
-        .site-shell{position:relative}
-.site-shell::before{
-  content:'';
-  position:fixed;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  background:url('https://qtfvkqzawapgmhpahbxp.supabase.co/storage/v1/object/public/products/pic2.png') center/220px auto repeat;
-  opacity:.05;
-}
-@media(max-width:760px){
-  .site-shell::before{background-size:150px auto}
-}
+        .site-shell{background:var(--bg);min-height:100vh;position:relative}
+        .site-shell::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:url('https://qtfvkqzawapgmhpahbxp.supabase.co/storage/v1/object/public/products/pic2.png') center/220px auto repeat;opacity:.05}
+        .site-content{position:relative;z-index:1;min-height:100vh}
         .anim-fade{animation:fadeUp .8s ease both}
         .top-sticky{position:sticky;top:0;z-index:60;box-shadow:0 8px 30px rgba(20,12,15,.14)}
         .marquee-bar{background:var(--burgundy);color:#fff;overflow:hidden;padding:8px 0}
@@ -224,7 +219,8 @@ useEffect(() => {
         .category-row{display:flex;gap:18px;overflow-x:auto;padding:2px 24px 28px;scroll-snap-type:x mandatory;scrollbar-width:none}
         .category-row::-webkit-scrollbar{display:none}
         .category-card{flex:0 0 290px;scroll-snap-align:start}
-        .dress-card{background:transparent;overflow:hidden;cursor:pointer}
+        .dress-card{background:transparent;overflow:hidden}
+        .dress-media-wrap{position:relative;cursor:pointer}
         .ig-stage{position:relative;aspect-ratio:4/5;background:#EEE8E1;overflow:hidden}
         .ig-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
         .ig-track::-webkit-scrollbar{display:none}
@@ -238,8 +234,9 @@ useEffect(() => {
         .save-design{position:absolute;top:8px;right:8px;z-index:4;width:38px;height:38px;border:0;border-radius:50%;background:rgba(33,21,26,.55);color:#fff;font-size:19px;display:grid;place-items:center;cursor:pointer}
         .save-design[aria-pressed="true"]{background:#F7EEE8;color:#8C2943}
         .dress-body{padding:14px 2px 6px;text-align:left}
-        .dress-body h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;margin:3px 0 2px;color:#302326}
-        .like-btn{margin-top:10px;width:100%;background:#38242B;color:#EAD8B4;border:1px solid #A98C61;padding:12px 14px;font-weight:700;cursor:pointer;font-family:inherit}
+        .dress-body h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;margin:3px 0 2px;color:#302326;cursor:pointer}
+        .like-btn{position:relative;z-index:6;margin-top:10px;width:100%;min-height:48px;background:#38242B;color:#EAD8B4;border:1px solid #A98C61;padding:12px 14px;font-weight:700;cursor:pointer;font-family:inherit;touch-action:manipulation}
+        .like-btn:active{transform:scale(.98)}
         .about-section{background:#2D2025;color:#F8EEE5;padding:84px 24px;margin:60px 0 76px;scroll-margin-top:110px;text-align:center}
         .about-section h2{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,5.3vw,4.8rem);line-height:.95;margin:12px 0}
         .about-section p{color:#D7C9C1;line-height:1.85;max-width:700px;margin:12px auto}
@@ -260,6 +257,7 @@ useEffect(() => {
         .saved-drawer{position:fixed;right:0;top:0;height:100dvh;width:min(420px,92vw);overflow:auto;background:#FFFDF9;z-index:69;padding:22px}
         footer#footer{background:#21171B;color:#fff;text-align:center;padding:40px 24px 34px;border-top:1px solid rgba(229,209,170,.35)}
         @media(max-width:760px){
+          .site-shell::before{background-size:150px auto}
           .site-header{padding:9px 12px}.brand-lockup img{width:46px;height:42px}.brand-title{font-size:1.05rem}.brand-sub{font-size:6.5px}
           .desktop-nav{display:none}.icon-btn{width:37px;height:37px}
           .menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid rgba(229,209,170,.45);border-radius:50%;background:transparent;color:var(--gold-soft);font-size:19px}
@@ -318,7 +316,7 @@ useEffect(() => {
           <div className="anim-fade"><button className="btn-gold" onClick={() => scrollTo("booking")}>{t.fittingBtn} <span>↗</span></button></div>
           <div className="hero-signature anim-fade"><span className="signature-line" /> {t.signature}</div>
         </div>
-       <HeroSlideshow slides={heroSlides} products={products} fallback={heroImage} logo={logo} />
+        <HeroSlideshow slides={heroSlides} products={products} fallback={heroImage} logo={logo} />
       </section>
 
       <section id="shop">
@@ -338,18 +336,18 @@ useEffect(() => {
               </div>
               <div className="category-row">
                 {items.map(p => (
-                  <article key={p.id} className="dress-card category-card anim-fade" onClick={() => setSelected(p)}>
-                    <div style={{ position: "relative" }}>
+                  <article key={p.id} className="dress-card category-card anim-fade">
+                    <div className="dress-media-wrap" onClick={() => setSelected(p)}>
                       <DressMedia product={{ ...p, img: p.img || logo }} alt={p.name || "Dada Fundi design"} />
-                      <button className="save-design" aria-pressed={savedIds.includes(p.id)} onClick={e => { e.stopPropagation(); toggleSaved(p) }}>{savedIds.includes(p.id) ? "♥" : "♡"}</button>
+                      <button type="button" className="save-design" aria-pressed={savedIds.includes(p.id)} onClick={e => { e.stopPropagation(); toggleSaved(p) }}>{savedIds.includes(p.id) ? "♥" : "♡"}</button>
                     </div>
                     <div className="dress-body">
-                      <h3>{p.name}</h3>
+                      <h3 onClick={() => setSelected(p)}>{p.name}</h3>
                       <div style={{ color: "var(--muted)", fontSize: 12 }}>
                         {p.event || p.cat} · <span className="rating-stars">{stars(p.rating)}</span> {(Number(p.rating) || 5).toFixed(1)}
                       </div>
                       <p style={{ fontSize: 11, color: "#aaa", margin: "5px 0 0" }}>{t.drag}</p>
-                      <button className="like-btn" onClick={e => { e.stopPropagation(); addToCart(p) }}>{t.like}</button>
+                      <button type="button" className="like-btn" onClick={e => { e.stopPropagation(); chooseDress(p) }}>{t.like}</button>
                     </div>
                   </article>
                 ))}
@@ -375,7 +373,9 @@ useEffect(() => {
         <p style={{ textAlign: "center", color: "var(--muted)" }}>{t.bookSub}</p>
         {bookingDone ? (
           <div style={{ background: "#e6ffe9", padding: 22, borderRadius: 12, textAlign: "center" }}>
-            <h3>{t.thanks} {name}!</h3><p>{t.appointment}: <b>{fittingDate} {fittingTime}</b></p>
+            <h3>{t.thanks} {name}!</h3>
+            <p>{t.appointment}: <b>{fittingDate} {fittingTime}</b></p>
+            <p>{phone ? t.contactWa : t.contactEmail}</p>
             <button onClick={downloadReminder} style={{ background: "var(--dark)", color: "#fff", border: 0, padding: "13px 22px", borderRadius: 999, fontWeight: 700, cursor: "pointer" }}>{t.reminder}</button>
             <br /><button className="btn-gold" onClick={() => setBookingDone(false)} style={{ marginTop: 12, minWidth: 0 }}>{t.bookAgain}</button>
           </div>
@@ -408,7 +408,7 @@ useEffect(() => {
               <h3 className="section-title" style={{ fontSize: 32, margin: "0 0 4px" }}>{selected.name}</h3>
               <div style={{ color: "var(--muted)", fontSize: 13 }}>{selected.event || selected.cat} · <span className="rating-stars">{stars(selected.rating)}</span></div>
               <button onClick={() => toggleSaved(selected)} style={{ marginTop: 14, width: "100%", padding: 13, border: "1px solid #B9955B", background: "#FFFDF9", color: "#4A2630", fontWeight: 700, cursor: "pointer" }}>{savedIds.includes(selected.id) ? t.savedDesign : t.saveDesign}</button>
-              <button className="like-btn" onClick={() => { addToCart(selected); setSelected(null); setShowCart(true) }}>{t.addChosen}</button>
+              <button type="button" className="like-btn" onClick={() => { chooseDress(selected); setSelected(null) }}>{t.addChosen}</button>
             </div>
           </div>
         </div>
@@ -422,7 +422,9 @@ useEffect(() => {
             <img src={i.img || logo} alt={i.name} style={{ width: 62, height: 76, objectFit: "cover" }} />
             <div style={{ flex: 1 }}><b>{i.name}</b><div style={{ color: "var(--burgundy)", fontSize: 13 }}>{i.event || i.cat}</div></div>
             <button onClick={() => setCart(cart.filter(x => x.id !== i.id))} style={{ border: "none", background: "none", cursor: "pointer", color: "#8C2943", fontWeight: 700 }}>{t.remove}</button></div>)}
-          <hr /><a href={`https://wa.me/255764073485?text=${whatsappMsg}`} target="_blank" rel="noreferrer" style={{ display: "block", textAlign: "center", background: "#25D366", color: "#fff", padding: 15, fontWeight: 800, textDecoration: "none" }}>{t.askWa}</a>
+          <hr />
+          <a href={`https://wa.me/255764073485?text=${whatsappMsg}`} target="_blank" rel="noreferrer" style={{ display: "block", textAlign: "center", background: "#25D366", color: "#fff", padding: 15, fontWeight: 800, textDecoration: "none" }}>{t.askWa}</a>
+          <a href={`mailto:philiponassari01@gmail.com?subject=${encodeURIComponent("Napenda mavazi haya - Dada Fundi")}&body=${whatsappMsg}`} style={{ display: "block", textAlign: "center", background: "#38242B", color: "#EAD8B4", padding: 15, fontWeight: 800, textDecoration: "none", marginTop: 10 }}>{t.askEmail}</a>
         </div>
       )}
 
@@ -433,7 +435,7 @@ useEffect(() => {
           : savedProducts.map(p => <div key={p.id} style={{ display: "flex", gap: 12, alignItems: "center", padding: "14px 0", borderBottom: "1px solid #EEE5DC" }}>
               <img src={p.img || logo} alt={p.name} loading="lazy" style={{ width: 68, height: 84, objectFit: "cover" }} />
               <div style={{ flex: 1 }}><b>{p.name}</b><div style={{ color: "var(--muted)", fontSize: 12 }}>{p.event || p.cat}</div>
-                <button onClick={() => { addToCart(p); setShowSaved(false); setShowCart(true) }} style={{ marginTop: 8, border: 0, background: "#4A2630", color: "#fff", padding: "8px 11px", cursor: "pointer" }}>{t.askDress}</button></div>
+                <button onClick={() => { setShowSaved(false); chooseDress(p) }} style={{ marginTop: 8, border: 0, background: "#4A2630", color: "#fff", padding: "8px 11px", cursor: "pointer" }}>{t.askDress}</button></div>
               <button onClick={() => toggleSaved(p)} style={{ border: 0, background: "transparent", color: "#8C2943", fontSize: 20, cursor: "pointer" }}>♥</button></div>)}
         </aside></>}
 
@@ -448,8 +450,8 @@ useEffect(() => {
             <ul className="tips-list">
               <li><span className="tips-icon">1</span>{lang === "sw" ? "Slide picha pembeni kuona picha na video nyingine za gauni." : "Slide the picture sideways to see other pictures and videos."}</li>
               <li><span className="tips-icon">2</span>{lang === "sw" ? "Gusa moyo kuhifadhi design unayoipenda." : "Tap the heart to save a design you like."}</li>
-              <li><span className="tips-icon">3</span>{lang === "sw" ? "Bonyeza Napenda Hii chini ya picha kuweka gauni kwenye chaguo lako." : "Tap I Like This below the picture to add a dress to your choices."}</li>
-              <li><span className="tips-icon">4</span>{lang === "sw" ? "Panga Miadi: jina, WhatsApp au email, tarehe na saa." : "Arrange an appointment: name, WhatsApp or email, date and time."}</li>
+              <li><span className="tips-icon">3</span>{lang === "sw" ? "Bonyeza Napenda Hii chini ya picha, chaguo lako litafunguka moja kwa moja." : "Tap I Like This below the picture, your choices will open straight away."}</li>
+              <li><span className="tips-icon">4</span>{lang === "sw" ? "Panga Miadi: jina, WhatsApp au email, tarehe na saa. Kama huna WhatsApp, weka email tu." : "Arrange an appointment: name, WhatsApp or email, date and time. If you have no WhatsApp, add email only."}</li>
               <li><span className="tips-icon">5</span>{lang === "sw" ? "Bonyeza EN kubadilisha lugha. WhatsApp ya kijani ni ya kuuliza moja kwa moja." : "Tap SW for Kiswahili. The green WhatsApp button is for asking directly."}</li>
             </ul>
             <button className="btn-gold" onClick={() => setShowTips(false)} style={{ width: "100%", marginTop: 20, minWidth: 0 }}>{lang === "sw" ? "NIMELEWA" : "GOT IT"}</button>
