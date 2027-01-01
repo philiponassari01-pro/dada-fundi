@@ -74,7 +74,7 @@ const TEXT = {
     howTitle: "Jinsi Inavyofanya Kazi", howSub: "Hatua sita rahisi kuanzia mawazo hadi gauni lako.",
     faqTitle: "Maswali ya Mara kwa Mara",
     priceNote: "Bei inategemea kitambaa, urefu wa kazi na vipimo. Tuulize kwa WhatsApp kwa nukuu ya heshima.",
-    shipsNote: "Tunasafirisha hadi DRC, Zambia, Zimbabwe na duniani kote.",
+    shipsNote: "Tunasafirisha hadi Malawi, Zambia, Zimbabwe na duniani kote.",
     openWa: "Fungua WhatsApp", copyMsg: "Nakili Ujumbe",
     noResults: "Hakuna design iliyolingana. Jaribu neno lingine.",
     processFallback: [
@@ -90,7 +90,7 @@ const TEXT = {
       { q: "Mnatoa huduma za nje ya Dar es Salaam?", a: "Ndiyo, tunatuma kwa mabasi ya mizigo au courier. Gharama za usafirishaji zinabeba mteja." },
       { q: "Je, ninalipa kiasi gani kwanza?", a: "Kawaida 50% ya malipo kabla ya kuanza kushona, salio wakati wa kuchukua." },
       { q: "Naweza kubadilisha design baada ya kuanza?", a: "Mabadiliko madogo yanaruhusiwa kabla ya kukata kitambaa. Mabadiliko makubwa yanaweza kuongeza gharama." },
-      { q: "Mnasafirisha nje ya Tanzania?", a: "Ndiyo, tunasafirisha hadi DRC, Zambia, Zimbabwe na duniani kote. Gharama za usafirishaji zinabeba mteja." },
+      { q: "Mnasafirisha nje ya Tanzania?", a: "Ndiyo, tunasafirisha hadi Malawi, Zambia, Zimbabwe na duniani kote. Gharama za usafirishaji zinabeba mteja." },
     ],
     faqMore: "Maswali mengine? Tuulize kwa WhatsApp",
     successNext: "Tutakujibu ndani ya saa 24 kwa WhatsApp au email.",
@@ -490,14 +490,15 @@ export default function Home() {
         .top-sticky{position:sticky;top:0;z-index:60;box-shadow:0 8px 30px rgba(20,12,15,.14);overflow:hidden}
         .marquee-bar{background:var(--burgundy);color:#fff;overflow:hidden;padding:8px 0;max-width:100vw}
         .marquee-track{display:flex;gap:50px;white-space:nowrap;width:max-content;animation:marquee 24s linear infinite;will-change:transform}
-        .site-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px clamp(16px,5vw,64px);background:rgba(33,21,26,.98);border-bottom:1px solid rgba(229,209,170,.3)}
-        .brand-lockup{display:flex;align-items:center;gap:9px;text-decoration:none;color:#FFF;min-width:0}
+        .site-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px clamp(16px,5vw,64px);background:rgba(33,21,26,.98);border-bottom:1px solid rgba(229,209,170,.3)}
+        .brand-lockup{display:flex;align-items:center;gap:9px;text-decoration:none;color:#FFF;flex:1 1 auto;min-width:0}
+        .brand-lockup > span{min-width:0;overflow:hidden}
         .brand-lockup img{width:54px;height:48px;object-fit:contain;flex-shrink:0}
-        .brand-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;letter-spacing:.07em;white-space:nowrap;line-height:1}
-        .brand-sub{font-size:8px;color:var(--gold-soft);letter-spacing:1.8px;white-space:nowrap}
+        .brand-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;letter-spacing:.07em;white-space:nowrap;line-height:1;overflow:hidden;text-overflow:ellipsis}
+        .brand-sub{font-size:8px;color:var(--gold-soft);letter-spacing:1.8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
         .desktop-nav{display:flex;gap:clamp(16px,2.6vw,34px)}
         .desktop-nav a{color:#F7EEE8;text-decoration:none;font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:600}
-        .header-actions{display:flex;gap:8px;align-items:center}
+        .header-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
         .icon-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:999px;border:1px solid rgba(229,209,170,.4);background:rgba(255,255,255,.07);color:var(--gold-soft);cursor:pointer;font-size:16px}
         .icon-btn svg{display:block}
         .lang-btn{width:auto;padding:0 13px;font-size:11px;font-weight:800}
@@ -602,10 +603,16 @@ export default function Home() {
         .skeleton{background:linear-gradient(90deg,#EEE8E1 25%,#F6F0E9 37%,#EEE8E1 63%);background-size:800px 100%;animation:shimmer 1.4s infinite linear}
         .mobile-actionbar svg{display:block;color:var(--gold-soft)}
         @media(max-width:760px){
-          .site-header{padding:9px 12px}.brand-lockup img{width:46px;height:42px}.brand-title{font-size:1.02rem}.brand-sub{font-size:6.5px}
-          .desktop-nav{display:none}.icon-btn{width:44px;height:44px}.lang-btn{padding:0 11px}
+          .site-header{padding:9px 10px;gap:6px}
+          .brand-lockup{gap:6px}
+          .brand-lockup img{width:42px;height:40px}
+          .brand-title{font-size:1rem}
+          .brand-sub{font-size:6.5px}
+          .desktop-nav{display:none}
           .header-actions{gap:4px}
-          .menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid rgba(229,209,170,.45);border-radius:50%;background:transparent;color:var(--gold-soft)}
+          .icon-btn{width:38px;height:38px}
+          .lang-btn{padding:0 9px;font-size:10px}
+          .menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid rgba(229,209,170,.45);border-radius:50%;background:transparent;color:var(--gold-soft)}
           .mobile-menu{display:flex;flex-direction:column;background:#2B171F;padding:8px 18px 14px}
           .mobile-menu a{padding:14px 4px;color:#fff;text-decoration:none;border-bottom:1px solid rgba(229,209,170,.14);font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:600}
           .hero{grid-template-columns:1fr;min-height:0;padding:42px 18px 34px;gap:26px}
@@ -637,7 +644,23 @@ export default function Home() {
           .tips-float{display:none}
           footer#footer{padding-bottom:calc(98px + env(safe-area-inset-bottom))}
         }
-        @media(max-width:380px){.brand-sub{display:none}.header-actions{gap:3px}.icon-btn{width:40px;height:40px}.menu-toggle{width:40px;height:40px}}
+        @media(max-width:480px){
+          .brand-sub{display:none}
+          .brand-title{font-size:.92rem;letter-spacing:.04em}
+          .brand-lockup img{width:36px;height:34px}
+          .header-actions{gap:3px}
+          .icon-btn{width:34px;height:34px}
+          .menu-toggle{width:34px;height:34px}
+          .lang-btn{padding:0 7px;font-size:9px}
+        }
+        @media(max-width:380px){
+          .brand-title{font-size:.82rem}
+          .brand-lockup img{width:32px;height:30px}
+          .header-actions{gap:2px}
+          .icon-btn{width:32px;height:32px}
+          .menu-toggle{width:32px;height:32px}
+          .lang-btn{padding:0 6px;font-size:8.5px}
+        }
       ` }} />
 
       <div className="top-sticky">
@@ -659,7 +682,7 @@ export default function Home() {
               <HeartIcon filled={savedIds.length > 0} />
               {savedIds.length > 0 && <span className="badge-count">{savedIds.length}</span>}
             </button>
-            <button className="menu-toggle" aria-label="Menu" onClick={() => setMenuOpen(v => !v)}>{menuOpen ? <CloseIcon size={22} /> : <MenuIcon size={22} />}</button>
+            <button className="menu-toggle" aria-label="Menu" onClick={() => setMenuOpen(v => !v)}>{menuOpen ? <CloseIcon size={20} /> : <MenuIcon size={20} />}</button>
           </div>
         </header>
         {menuOpen && <nav className="mobile-menu"><a href="#about" onClick={() => setMenuOpen(false)}>{t.about}</a><a href="#shop" onClick={() => setMenuOpen(false)}>{t.gallery}</a><a href="#how" onClick={() => setMenuOpen(false)}>{t.howTitle}</a><a href="#booking" onClick={() => setMenuOpen(false)}>{t.bookings}</a><a href="#footer" onClick={() => setMenuOpen(false)}>{t.contact}</a></nav>}
