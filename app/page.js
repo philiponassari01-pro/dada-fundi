@@ -3,7 +3,7 @@ import { useEffect, useState, useRef, useMemo } from "react"
 import { supabase } from "../supabase"
 
 /* ============================================================
-   BRAND CONFIG — edit here only
+   BRAND CONFIG
    ============================================================ */
 const BRAND = {
   name: "Juju Stitches & Designs",
@@ -16,16 +16,32 @@ const BRAND = {
   instagram: "https://instagram.com/jujustitches_",
   facebook: "https://www.facebook.com/share/18wsNvpi6f/?mibextid=wwXIfr",
   tiktok: "https://www.tiktok.com/@jujustitches_",
-  logo: "https://qtfvkqzawapgmhpahbxp.supabase.co/storage/v1/object/public/products/pic2.png",
+  logo: "https://qtfvkqzawapgmhpahbxp.supabase.co/storage/v1/object/public/products/logo.jpeg",
   fallbackHero:
-    "https://qtfvkqzawapgmhpahbxp.supabase.co/storage/v1/object/public/products/pic2.png",
-  shipsNote: "We ship to Malawi, Zambia, Zimbabwe & worldwide",
+    "https://qtfvkqzawapgmhpahbxp.supabase.co/storage/v1/object/public/products/logo.jpeg",
 }
 
 const PREFERRED_CATEGORIES = ["Harusi", "Send Off", "Kitchen Party", "Mitoko"]
 
 /* ============================================================
-   CATEGORY LABELS — Swahili ↔ English
+   COUNTRIES
+   ============================================================ */
+const COUNTRIES = {
+  TZ: { name: "Tanzania", flag: "🇹🇿", currency: "TZS", shipping: "Free delivery in Dar es Salaam", days: "1–3" },
+  KE: { name: "Kenya", flag: "🇰🇪", currency: "USD", shipping: "Ships to Kenya", days: "1–3" },
+  MW: { name: "Malawi", flag: "🇲🇼", currency: "USD", shipping: "Ships to Malawi", days: "1–3" },
+  ZM: { name: "Zambia", flag: "🇿🇲", currency: "USD", shipping: "Ships to Zambia", days: "1–3" },
+  ZW: { name: "Zimbabwe", flag: "🇿🇼", currency: "USD", shipping: "Ships to Zimbabwe", days: "1–3" },
+  US: { name: "United States", flag: "🇺🇸", currency: "USD", shipping: "Ships worldwide", days: "3–7" },
+  GB: { name: "United Kingdom", flag: "🇬🇧", currency: "USD", shipping: "Ships worldwide", days: "3–7" },
+  OTHER: { name: "Other", flag: "🌍", currency: "USD", shipping: "Ships worldwide", days: "3–7" },
+}
+const countryCurrency = code => COUNTRIES[code]?.currency || "USD"
+const countryShipping = code => COUNTRIES[code]?.shipping || "Ships worldwide"
+const countryDays = code => COUNTRIES[code]?.days || "3–7"
+
+/* ============================================================
+   CATEGORY LABELS
    ============================================================ */
 const CATEGORY_LABELS = {
   Harusi:        { sw: "Harusi",        en: "Wedding" },
@@ -61,6 +77,7 @@ const TEXT = {
     name: "Jina Lako *", whatsapp: "WhatsApp (kama unayo)", email: "Email (kama huna WhatsApp)",
     contactHint: "Jaza angalau moja: WhatsApp au Email", dress: "Aina ya Gauni",
     fitting: "Tarehe ya Miadi *", time: "Saa ya Miadi", event: "Shughuli *", notes: "Maelezo",
+    country: "Nchi *",
     send: "Tuma Miadi", sending: "Inatuma...",
     saved: "Ulizohifadhi", noSaved: "Bado hujahifadhi design. Gusa moyo kwenye gauni unalolipenda.",
     chosen: "Uliyochagua", noChosen: "Bado hujachagua gauni.",
@@ -127,6 +144,7 @@ const TEXT = {
     name: "Your Name *", whatsapp: "WhatsApp (if you have it)", email: "Email (if you have no WhatsApp)",
     contactHint: "Fill at least one: WhatsApp or Email", dress: "Dress Type",
     fitting: "Appointment Date *", time: "Appointment Time", event: "Event *", notes: "Notes",
+    country: "Country *",
     send: "Send Appointment", sending: "Sending...",
     saved: "Saved Designs", noSaved: "You have not saved a design yet. Tap the heart on a dress you like.",
     chosen: "Your Choices", noChosen: "You have not chosen a dress yet.",
@@ -174,14 +192,13 @@ const TEXT = {
 }
 
 /* ============================================================
-   ICONS — all inline SVG (no system glyphs)
+   ICONS
    ============================================================ */
 const InstagramIcon = () => (<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none" /></svg>)
 const FacebookIcon = () => (<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z" /></svg>)
 const TikTokIcon = () => (<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 6.3a4.8 4.8 0 0 1-3.5-4.6h-3.4v13.1a2.9 2.9 0 1 1-2-2.7V8.6a6.3 6.3 0 1 0 5.4 6.2V8.1a8 8 0 0 0 4.7 1.5V6.2c-.4 0-.8 0-1.2.1z" /></svg>)
 const WhatsAppIcon = ({ size = 28 }) => (<svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z" /></svg>)
 const PinIcon = ({ size = 14 }) => (<svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" /></svg>)
-
 const CalendarIcon = ({ size = 20 }) => (<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></svg>)
 const HeartIcon = ({ size = 20, filled = false }) => (<svg width={size} height={size} viewBox="0 0 24 24" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" /></svg>)
 const MenuIcon = ({ size = 22 }) => (<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>)
@@ -192,7 +209,7 @@ const ArrowUpRightIcon = ({ size = 14 }) => (<svg width={size} height={size} vie
 const CheckIcon = ({ size = 16 }) => (<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12l4 4L19 6" /></svg>)
 
 /* ============================================================
-   MEDIA COMPONENTS
+   MEDIA
    ============================================================ */
 function DressMedia({ product, alt, height }) {
   const media = [
@@ -281,6 +298,7 @@ export default function Home() {
   const [showCart, setShowCart] = useState(false); const [selected, setSelected] = useState(null); const [showTips, setShowTips] = useState(false)
   const [savedIds, setSavedIds] = useState([]); const [savedReady, setSavedReady] = useState(false); const [showSaved, setShowSaved] = useState(false); const [menuOpen, setMenuOpen] = useState(false)
   const [name, setName] = useState(""); const [phone, setPhone] = useState(""); const [email, setEmail] = useState("")
+  const [country, setCountry] = useState("TZ")
   const [dressType, setDressType] = useState("Harusi"); const [fittingDate, setFittingDate] = useState("")
   const [fittingTime, setFittingTime] = useState("10:00"); const [eventDate, setEventDate] = useState("")
   const [notes, setNotes] = useState(""); const [bookingDone, setBookingDone] = useState(false)
@@ -295,6 +313,8 @@ export default function Home() {
     try {
       setSavedIds(JSON.parse(window.localStorage.getItem("dada-fundi-saved") || "[]"))
       setLang(window.localStorage.getItem("dada-fundi-lang") || "sw")
+      const savedCountry = window.localStorage.getItem("dada-fundi-country")
+      if (savedCountry && COUNTRIES[savedCountry]) setCountry(savedCountry)
     } catch {}
     setSavedReady(true)
   }, [])
@@ -303,22 +323,22 @@ export default function Home() {
     try {
       window.localStorage.setItem("dada-fundi-saved", JSON.stringify(savedIds))
       window.localStorage.setItem("dada-fundi-lang", lang)
+      window.localStorage.setItem("dada-fundi-country", country)
     } catch {}
-  }, [savedIds, savedReady, lang])
+  }, [savedIds, savedReady, lang, country])
 
-  /* ---------- lang attr for a11y/SEO ---------- */
   useEffect(() => {
-    document.documentElement.lang = lang === "sw" ? "sw" : "en"
-  }, [lang])
+    if (country && country !== "TZ" && lang === "sw") setLang("en")
+  }, [country])
 
-  /* ---------- scroll lock for overlays ---------- */
+  useEffect(() => { document.documentElement.lang = lang === "sw" ? "sw" : "en" }, [lang])
+
   useEffect(() => {
     const open = selected || showCart || showSaved || showTips
     document.body.style.overflow = open ? "hidden" : ""
     return () => { document.body.style.overflow = "" }
   }, [selected, showCart, showSaved, showTips])
 
-  /* ---------- Escape closes overlays ---------- */
   useEffect(() => {
     const onKey = e => {
       if (e.key !== "Escape") return
@@ -334,7 +354,7 @@ export default function Home() {
   /* ---------- data ---------- */
   useEffect(() => {
     let active = true
-    supabase.from("products").select("id,name,cat,event,img,img2,img3,img4,img5,img6,img7,video_url,rating").order("id", { ascending: true })
+    supabase.from("products").select("id,name,cat,event,img,img2,img3,img4,img5,img6,img7,video_url,rating,description").order("id", { ascending: true })
       .then(({ data, error }) => { if (!active) return; if (error) console.error(error); setProducts(data || []); setProductsLoading(false) })
     return () => { active = false }
   }, [])
@@ -351,14 +371,14 @@ export default function Home() {
     return () => { active = false }
   }, [])
 
-  /* ---------- JSON-LD structured data ---------- */
+  /* ---------- JSON-LD ---------- */
   useEffect(() => {
     const ld = {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
       name: BRAND.name,
       alternateName: BRAND.persona,
-      description: "Bespoke bridal & occasion wear, handcrafted in Dar es Salaam. Harusi, Send Off, Kitchen Party & Mitoko.",
+      description: "Bespoke bridal & occasion wear, handcrafted in Dar es Salaam. Harusi, Send Off, Kitchen Party & Mitoko. Ships worldwide.",
       address: { "@type": "PostalAddress", streetAddress: BRAND.area, addressLocality: BRAND.city, addressCountry: "TZ" },
       telephone: `+${BRAND.whatsapp}`,
       email: BRAND.email,
@@ -374,6 +394,8 @@ export default function Home() {
   /* ---------- derived ---------- */
   const logo = BRAND.logo
   const heroImage = content.hero_image || BRAND.fallbackHero
+  const isInternational = country !== "TZ"
+  const countryInfo = COUNTRIES[country] || COUNTRIES.OTHER
 
   const categories = useMemo(() => {
     const fromDb = Array.from(new Set(products.map(p => p.cat || p.event).filter(Boolean)))
@@ -396,9 +418,17 @@ export default function Home() {
   const noResults = !productsLoading && products.length > 0 && filteredCount === 0
 
   /* ---------- helpers ---------- */
-  const whatsappMsg = encodeURIComponent(
-    `Habari ${BRAND.name}! Napenda mavazi haya:\n${cart.map(i => `- ${i.name} (${i.event || i.cat || ""})`).join("\n")}\nNaomba maelezo zaidi.`
-  )
+  const buildWhatsAppMsg = () => {
+    const greeting = country === "TZ"
+      ? `Habari ${BRAND.name}!`
+      : `Hello ${BRAND.name}! I'm contacting you from ${countryInfo.name}.`
+    const items = cart.map(i => `- ${i.name} (${catLabel(i.event || i.cat, lang)})`).join("\n")
+    const currencyLine = isInternational
+      ? `\nPlease share pricing in USD and shipping details to ${countryInfo.name} (${countryDays(country)} days).`
+      : `\nNaomba maelezo zaidi.`
+    return encodeURIComponent(`${greeting}\n\nI'm interested in:\n${items}\n${currencyLine}`)
+  }
+
   const pad = n => String(n).padStart(2, "0")
   const todayStr = `${new Date().getFullYear()}-${pad(new Date().getMonth() + 1)}-${pad(new Date().getDate())}`
   const nextSlot = () => { const d = new Date(Date.now() + 30 * 60000); d.setSeconds(0, 0); d.setMinutes(Math.ceil(d.getMinutes() / 30) * 30); return `${pad(d.getHours())}:${pad(d.getMinutes())}` }
@@ -417,7 +447,7 @@ export default function Home() {
     if (cleanName.length < 3) e.name = lang === "sw" ? "Andika jina kamili" : "Enter your full name"
     else if (!/^[A-Za-zÀ-ÿ' ]+$/.test(cleanName)) e.name = lang === "sw" ? "Jina liwe herufi tu" : "Name must be letters only"
     if (!cleanPhone && !cleanEmail) e.contact = t.contactHint
-    if (cleanPhone && !/^(?:\+255|255|0)(6|7)\d{8}$/.test(cleanPhone)) e.phone = "Mfano: 0764073485"
+    if (cleanPhone && !/^\+?[0-9]{7,15}$/.test(cleanPhone)) e.phone = lang === "sw" ? "Namba si sahihi" : "Phone number invalid"
     if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) e.email = lang === "sw" ? "Email si sahihi" : "Email is not valid"
     if (!fittingDate) e.fittingDate = lang === "sw" ? "Chagua tarehe ya miadi" : "Choose appointment date"
     else if (fittingDate < todayStr) e.fittingDate = lang === "sw" ? "Tarehe imepita" : "Date has passed"
@@ -440,12 +470,37 @@ export default function Home() {
     e.preventDefault(); if (submitting) return
     const valid = validateBooking(); if (!valid) { alert(lang === "sw" ? "Rekebisha makosa yenye rangi nyekundu" : "Fix the fields in red"); return }
     setSubmitting(true)
-    const phone255 = !valid.cleanPhone ? null : valid.cleanPhone.startsWith("+") ? valid.cleanPhone.slice(1) : valid.cleanPhone.startsWith("0") ? "255" + valid.cleanPhone.slice(1) : valid.cleanPhone
-    const fullNotes = [valid.cleanEmail && `Email: ${valid.cleanEmail}`, notes.trim()].filter(Boolean).join(" | ").slice(0, 300)
-    const { error } = await supabase.from("bookings").insert([{ name: valid.cleanName, phone: phone255, dress_type: dressType, fitting_date: fittingDate, fitting_time: fittingTime, event_date: eventDate, notes: fullNotes, total_amount: 0, amount_paid: 0, payment_status: "Hajailipa" }])
+    const phone255 = !valid.cleanPhone ? null
+      : valid.cleanPhone.startsWith("+") ? valid.cleanPhone.slice(1)
+      : country === "TZ" && valid.cleanPhone.startsWith("0") ? "255" + valid.cleanPhone.slice(1)
+      : valid.cleanPhone
+    const fullNotes = [
+      valid.cleanEmail && `Email: ${valid.cleanEmail}`,
+      `Country: ${country}`,
+      `Currency: ${countryCurrency(country)}`,
+      notes.trim(),
+    ].filter(Boolean).join(" | ").slice(0, 300)
+    const { error } = await supabase.from("bookings").insert([{
+      name: valid.cleanName, phone: phone255, dress_type: dressType,
+      fitting_date: fittingDate, fitting_time: fittingTime, event_date: eventDate,
+      notes: fullNotes, total_amount: 0, amount_paid: 0,
+      payment_status: "Hajailipa", status: "pending",
+    }])
     setSubmitting(false); if (error) { alert((lang === "sw" ? "Miadi imeshindikana: " : "Appointment failed: ") + error.message); return }
 
-    const msg = encodeURIComponent(`MIADI MPYA - ${BRAND.name}\n\nJina: ${valid.cleanName}\nWhatsApp: ${phone255 || "-"}\nEmail: ${valid.cleanEmail || "-"}\nAina: ${dressType}\nTarehe ya Miadi: ${fittingDate} Saa ${fittingTime}\nShughuli: ${eventDate}\nMaelezo: ${notes.trim() || "-"}`)
+    const greeting = country === "TZ" ? `MIADI MPYA - ${BRAND.name}` : `NEW APPOINTMENT - ${BRAND.name}`
+    const msg = encodeURIComponent(
+      `${greeting}\n\n` +
+      `Name: ${valid.cleanName}\n` +
+      `WhatsApp: ${phone255 || "-"}\n` +
+      `Email: ${valid.cleanEmail || "-"}\n` +
+      `Country: ${countryInfo.name} (${countryInfo.flag})\n` +
+      `Currency: ${countryCurrency(country)}\n` +
+      `Dress: ${dressType}\n` +
+      `Appointment: ${fittingDate} ${fittingTime}\n` +
+      `Event: ${eventDate}\n` +
+      `Notes: ${notes.trim() || "-"}`
+    )
     setLastWaMsg(msg)
     if (phone255) {
       const w = window.open(`https://wa.me/${BRAND.whatsapp}?text=${msg}`, "_blank", "noopener,noreferrer")
@@ -458,7 +513,6 @@ export default function Home() {
     try { await navigator.clipboard.writeText(decodeURIComponent(lastWaMsg)); setCopied(true); setTimeout(() => setCopied(false), 2000) } catch {}
   }
 
-  /* ---------- editable how-it-works / faq ---------- */
   const howItems = useMemo(() => {
     const raw = content[`how_${lang}`]
     if (Array.isArray(raw) && raw.length) return raw
@@ -713,7 +767,7 @@ export default function Home() {
           {search && <button type="button" className="search-clear" aria-label={t.clearSearch} onClick={() => setSearch("")}><CloseIcon size={18} /></button>}
         </div>
         <p className="price-note">{t.priceNote}</p>
-        <p className="ships-note">{lang === "sw" ? t.shipsNote : BRAND.shipsNote}</p>
+        <p className="ships-note">{isInternational ? `${countryShipping(country)} (${countryDays(country)} days)` : t.shipsNote}</p>
 
         {categories.map(category => {
           const items = filteredProducts.filter(p => (p.cat === category || p.event === category))
@@ -804,6 +858,7 @@ export default function Home() {
             <h3>{t.thanks} {name}!</h3>
             <p>{t.appointment}: <b>{fittingDate} {fittingTime}</b></p>
             <p>{t.successNext}</p>
+            {isInternational && <p style={{ fontSize: 13, color: "#0f7a3a" }}>Country: {countryInfo.flag} {countryInfo.name} · Shipping: {countryDays(country)} days</p>}
             {lastWaMsg && phone && (
               <a href={`https://wa.me/${BRAND.whatsapp}?text=${lastWaMsg}`} target="_blank" rel="noreferrer" style={{ display: "inline-block", background: "#25D366", color: "#fff", padding: "12px 20px", borderRadius: 999, fontWeight: 800, textDecoration: "none", marginTop: 8 }}>{t.bookAnotherWa}</a>
             )}
@@ -819,8 +874,14 @@ export default function Home() {
         ) : (
           <form className="fitting-grid" onSubmit={submitBooking} noValidate>
             <div><label style={labelStyle}>{t.name}</label><input value={name} maxLength={50} placeholder="Neema Mushi" onChange={e => { setName(e.target.value.replace(/[^A-Za-zÀ-ÿ' ]/g, "")); setErrors({ ...errors, name: "" }) }} style={errors.name ? { borderColor: "#ff3b30" } : {}} />{errors.name && <small style={errStyle}>{errors.name}</small>}</div>
+            <div><label style={labelStyle}>{t.country}</label>
+              <select value={country} onChange={e => { setCountry(e.target.value); setErrors({ ...errors, phone: "" }) }}>
+                {Object.entries(COUNTRIES).map(([code, c]) => <option key={code} value={code}>{c.flag} {c.name}</option>)}
+              </select>
+              {isInternational && <small style={{ color: "#0f7a3a", fontSize: 11, marginTop: 4, display: "block" }}>{countryShipping(country)} ({countryDays(country)} days)</small>}
+            </div>
             <div className="two-col">
-              <div><label style={labelStyle}>{t.whatsapp}</label><input type="tel" value={phone} maxLength={13} placeholder="0764 073 485" onChange={e => { setPhone(e.target.value.replace(/[^0-9+]/g, "")); setErrors({ ...errors, phone: "", contact: "" }) }} style={errors.phone || errors.contact ? { borderColor: "#ff3b30" } : {}} />{errors.phone && <small style={errStyle}>{errors.phone}</small>}</div>
+              <div><label style={labelStyle}>{t.whatsapp}</label><input type="tel" value={phone} maxLength={17} placeholder={isInternational ? "+254 712 345 678" : "0764 073 485"} onChange={e => { setPhone(e.target.value.replace(/[^0-9+]/g, "")); setErrors({ ...errors, phone: "", contact: "" }) }} style={errors.phone || errors.contact ? { borderColor: "#ff3b30" } : {}} />{errors.phone && <small style={errStyle}>{errors.phone}</small>}</div>
               <div><label style={labelStyle}>{t.email}</label><input type="email" value={email} maxLength={80} placeholder="neema@email.com" onChange={e => { setEmail(e.target.value); setErrors({ ...errors, email: "", contact: "" }) }} style={errors.email || errors.contact ? { borderColor: "#ff3b30" } : {}} />{errors.email && <small style={errStyle}>{errors.email}</small>}</div>
             </div>
             {errors.contact && <small style={errStyle}>{errors.contact}</small>}
@@ -847,6 +908,7 @@ export default function Home() {
             <div style={{ padding: 22 }}>
               <h3 className="section-title" style={{ fontSize: 32, margin: "0 0 4px" }}>{selected.name}</h3>
               <div style={{ color: "var(--muted)", fontSize: 13 }}>{catLabel(selected.event || selected.cat, lang)}</div>
+              {selected.description && <p style={{ color: "var(--muted)", fontSize: 14, lineHeight: 1.7, marginTop: 12 }}>{selected.description}</p>}
               <button onClick={() => toggleSaved(selected)} style={{ marginTop: 14, width: "100%", padding: 13, border: "1px solid #B9955B", background: "#FFFDF9", color: "#4A2630", fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
                 <HeartIcon size={18} filled={savedIds.includes(selected.id)} /> {savedIds.includes(selected.id) ? t.savedDesign : t.saveDesign}
               </button>
@@ -866,8 +928,8 @@ export default function Home() {
             <div style={{ flex: 1 }}><b>{i.name}</b><div style={{ color: "var(--burgundy)", fontSize: 13 }}>{catLabel(i.event || i.cat, lang)}</div></div>
             <button onClick={() => setCart(cart.filter(x => x.id !== i.id))} style={{ border: "none", background: "none", cursor: "pointer", color: "#8C2943", fontWeight: 700 }}>{t.remove}</button></div>)}
           <hr />
-          <a href={`https://wa.me/${BRAND.whatsapp}?text=${whatsappMsg}`} target="_blank" rel="noreferrer" style={{ display: "block", textAlign: "center", background: "#25D366", color: "#fff", padding: 15, fontWeight: 800, textDecoration: "none" }}>{t.askWa}</a>
-          <a href={`mailto:${BRAND.email}?subject=${encodeURIComponent("Napenda mavazi haya - " + BRAND.name)}&body=${whatsappMsg}`} style={{ display: "block", textAlign: "center", background: "#38242B", color: "#EAD8B4", padding: 15, fontWeight: 800, textDecoration: "none", marginTop: 10 }}>{t.askEmail}</a>
+          <a href={`https://wa.me/${BRAND.whatsapp}?text=${buildWhatsAppMsg()}`} target="_blank" rel="noreferrer" style={{ display: "block", textAlign: "center", background: "#25D366", color: "#fff", padding: 15, fontWeight: 800, textDecoration: "none" }}>{t.askWa}</a>
+          <a href={`mailto:${BRAND.email}?subject=${encodeURIComponent("Napenda mavazi haya - " + BRAND.name)}&body=${buildWhatsAppMsg()}`} style={{ display: "block", textAlign: "center", background: "#38242B", color: "#EAD8B4", padding: 15, fontWeight: 800, textDecoration: "none", marginTop: 10 }}>{t.askEmail}</a>
         </div>
       </>}
 
@@ -904,7 +966,7 @@ export default function Home() {
         <button onClick={() => scrollTo("booking")}><CalendarIcon size={20} /><span>{lang === "sw" ? "MIADI" : "APPOINTMENT"}</span></button>
         <button onClick={() => setShowSaved(true)}><HeartIcon size={20} filled={savedIds.length > 0} /><span>{lang === "sw" ? "HIFADHI" : "SAVED"}{savedIds.length > 0 ? ` (${savedIds.length})` : ""}</span></button>
       </nav>
-      <a href={`https://wa.me/${BRAND.whatsapp}`} target="_blank" rel="noreferrer" className="whatsapp-float" aria-label="WhatsApp"><WhatsAppIcon /></a>
+      <a href={`https://wa.me/${BRAND.whatsapp}?text=${buildWhatsAppMsg()}`} target="_blank" rel="noreferrer" className="whatsapp-float" aria-label="WhatsApp"><WhatsAppIcon /></a>
 
       <footer id="footer">
         <img src={logo} alt={BRAND.name} loading="lazy" style={{ width: 114, height: 70, objectFit: "contain", marginBottom: 10 }} />
@@ -918,7 +980,7 @@ export default function Home() {
           <a href={`https://wa.me/${BRAND.whatsapp}`} target="_blank" rel="noreferrer" aria-label="WhatsApp" style={{ width: 46, height: 46, borderRadius: "50%", display: "grid", placeItems: "center", color: "#fff", background: "#25D366" }}><WhatsAppIcon size={24} /></a>
         </div>
         <p style={{ color: "#E9DED7", fontSize: 14 }}>@jujustitches_ • 0764 073 485</p>
-        <p style={{ color: "#E9DED7", fontSize: 13 }}>{lang === "sw" ? t.shipsNote : BRAND.shipsNote}</p>
+        <p style={{ color: "#E9DED7", fontSize: 13 }}>{lang === "sw" ? t.shipsNote : "We ship to Malawi, Zambia, Zimbabwe & worldwide."}</p>
         <p style={{ opacity: .65, fontSize: 13 }}>{lang === "sw" ? "Tunashona Nguo za Harusi, Send Off, Kitchen Party na Mitoko Mingine" : "We sew wedding, send-off, kitchen party and other occasion garments"}</p>
         <p style={{ opacity: .45, fontSize: 11, marginTop: 18 }}>© {new Date().getFullYear()} {BRAND.name} · {BRAND.area}, {BRAND.city}, Tanzania</p>
       </footer>
