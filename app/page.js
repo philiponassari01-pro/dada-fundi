@@ -19,7 +19,7 @@ const BRAND = {
   logo: "https://qtfvkqzawapgmhpahbxp.supabase.co/storage/v1/object/public/products/pic2.png",
   fallbackHero:
     "https://qtfvkqzawapgmhpahbxp.supabase.co/storage/v1/object/public/products/pic2.png",
-  shipsNote: "We ship to DRC, Zambia, Zimbabwe & worldwide",
+  shipsNote: "We ship to Malawi, Zambia, Zimbabwe & worldwide",
 }
 
 const PREFERRED_CATEGORIES = ["Harusi", "Send Off", "Kitchen Party", "Mitoko"]
@@ -140,7 +140,7 @@ const TEXT = {
     howTitle: "How It Works", howSub: "Six simple steps from idea to your garment.",
     faqTitle: "Frequently Asked Questions",
     priceNote: "Price depends on fabric, length of work and measurements. Ask us on WhatsApp for a respectful quote.",
-    shipsNote: "We ship to DRC, Zambia, Zimbabwe & worldwide.",
+    shipsNote: "We ship to Malawi, Zambia, Zimbabwe & worldwide.",
     openWa: "Open WhatsApp", copyMsg: "Copy Message",
     noResults: "No design matches. Try another word.",
     processFallback: [
@@ -156,7 +156,7 @@ const TEXT = {
       { q: "Do you deliver outside Dar es Salaam?", a: "Yes, we send by bus cargo or courier. Shipping cost is borne by the client." },
       { q: "How much do I pay first?", a: "Usually 50% before sewing starts, balance on collection." },
       { q: "Can I change the design after starting?", a: "Minor changes are allowed before cutting the fabric. Major changes may add cost." },
-      { q: "Do you ship outside Tanzania?", a: "Yes, we ship to DRC, Zambia, Zimbabwe & worldwide. Shipping cost is borne by the client." },
+      { q: "Do you ship outside Tanzania?", a: "Yes, we ship to Malawi, Zambia, Zimbabwe & worldwide. Shipping cost is borne by the client." },
     ],
     faqMore: "More questions? Ask us on WhatsApp",
     successNext: "We will reply within 24 hours on WhatsApp or email.",
@@ -478,21 +478,21 @@ export default function Home() {
       <style dangerouslySetInnerHTML={{ __html: `
         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
         :root{--bg:#F7F3ED;--burgundy:#4A2630;--dark:#21151A;--gold:#B9955B;--gold-soft:#E5D1AA;--ink:#2B2020;--muted:#766B67}
-        *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden}
+        *{box-sizing:border-box} html{scroll-behavior:smooth} html,body{max-width:100vw;overflow-x:hidden} body{margin:0;background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden}
         @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
         @keyframes heroFade{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
         @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
         @keyframes waPulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.45)}50%{box-shadow:0 0 0 12px rgba(37,211,102,0)}}
         @keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
-        .site-shell{background:var(--bg);min-height:100vh;position:relative}
+        .site-shell{background:var(--bg);min-height:100vh;position:relative;overflow-x:clip}
         .site-content{position:relative;z-index:1;min-height:100vh}
         .anim-fade{animation:fadeUp .8s ease both}
-        .top-sticky{position:sticky;top:0;z-index:60;box-shadow:0 8px 30px rgba(20,12,15,.14)}
-        .marquee-bar{background:var(--burgundy);color:#fff;overflow:hidden;padding:8px 0}
-        .marquee-track{display:flex;gap:50px;white-space:nowrap;width:max-content;animation:marquee 24s linear infinite}
+        .top-sticky{position:sticky;top:0;z-index:60;box-shadow:0 8px 30px rgba(20,12,15,.14);overflow:hidden}
+        .marquee-bar{background:var(--burgundy);color:#fff;overflow:hidden;padding:8px 0;max-width:100vw}
+        .marquee-track{display:flex;gap:50px;white-space:nowrap;width:max-content;animation:marquee 24s linear infinite;will-change:transform}
         .site-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px clamp(16px,5vw,64px);background:rgba(33,21,26,.98);border-bottom:1px solid rgba(229,209,170,.3)}
-        .brand-lockup{display:flex;align-items:center;gap:9px;text-decoration:none;color:#FFF}
-        .brand-lockup img{width:54px;height:48px;object-fit:contain}
+        .brand-lockup{display:flex;align-items:center;gap:9px;text-decoration:none;color:#FFF;min-width:0}
+        .brand-lockup img{width:54px;height:48px;object-fit:contain;flex-shrink:0}
         .brand-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;letter-spacing:.07em;white-space:nowrap;line-height:1}
         .brand-sub{font-size:8px;color:var(--gold-soft);letter-spacing:1.8px;white-space:nowrap}
         .desktop-nav{display:flex;gap:clamp(16px,2.6vw,34px)}
@@ -538,7 +538,7 @@ export default function Home() {
         .category-heading{display:flex;align-items:baseline;justify-content:space-between;padding:0 24px;margin-bottom:16px}
         .category-heading h3{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:600;margin:0;color:#302326}
         .category-heading span{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-        .category-row{display:flex;gap:18px;overflow-x:auto;padding:2px 24px 28px;scroll-snap-type:x mandatory;scrollbar-width:none}
+        .category-row{display:flex;gap:18px;overflow-x:auto;padding:2px 24px 28px;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding-left:24px;overscroll-behavior-x:contain}
         .category-row::-webkit-scrollbar{display:none}
         .category-card{flex:0 0 290px;scroll-snap-align:start}
         .dress-card{background:transparent;overflow:hidden}
@@ -604,19 +604,21 @@ export default function Home() {
         @media(max-width:760px){
           .site-header{padding:9px 12px}.brand-lockup img{width:46px;height:42px}.brand-title{font-size:1.02rem}.brand-sub{font-size:6.5px}
           .desktop-nav{display:none}.icon-btn{width:44px;height:44px}.lang-btn{padding:0 11px}
+          .header-actions{gap:4px}
           .menu-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid rgba(229,209,170,.45);border-radius:50%;background:transparent;color:var(--gold-soft)}
           .mobile-menu{display:flex;flex-direction:column;background:#2B171F;padding:8px 18px 14px}
           .mobile-menu a{padding:14px 4px;color:#fff;text-decoration:none;border-bottom:1px solid rgba(229,209,170,.14);font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:600}
-          .hero{grid-template-columns:1fr;min-height:0;padding:42px 21px 34px;gap:26px}
+          .hero{grid-template-columns:1fr;min-height:0;padding:42px 18px 34px;gap:26px}
           .hero h1{font-size:clamp(3.1rem,14vw,4.5rem)}
-          .hero-visual{height:auto;aspect-ratio:4/3;min-height:0;padding:7px}
+          .hero-eyebrow{letter-spacing:.12em;font-size:.6rem;flex-direction:column;align-items:flex-start;gap:6px}
+          .hero-visual{height:auto;aspect-ratio:4/3;min-height:0;padding:7px;max-height:70vh}
           .search-wrap{padding:0 16px}
-          .search-clear{right:26px}
+          .search-clear{right:16px}
           .collection-intro{margin-top:46px}
           .category-section{padding-top:30px}
-          .category-heading{padding:0 16px}.category-heading h3{font-size:2.1rem}
-          .category-row{gap:12px;padding:2px 16px 24px}
-          .category-card{flex-basis:72vw}
+          .category-heading{padding:0 16px}.category-heading h3{font-size:2.1rem;word-break:break-word}
+          .category-row{gap:12px;padding:2px 16px 24px;flex-basis:auto;scroll-padding-left:16px}
+          .category-card{flex-basis:82vw;max-width:82vw}
           .ig-stage{aspect-ratio:3/4}
           .save-design{width:40px;height:40px}
           .dress-body h3{font-size:1.2rem}
@@ -624,17 +626,18 @@ export default function Home() {
           .how-section{margin-top:56px;padding:0 16px}
           .how-grid{grid-template-columns:1fr}
           .faq-section{padding:0 16px}
-          .fitting-panel{margin:0 14px 92px;padding:24px 16px}
+          .fitting-panel{margin:0 12px 92px;padding:24px 16px}
           .fitting-grid .two-col,.fitting-grid .three-col{display:grid;grid-template-columns:1fr;gap:12px}
           .fitting-grid input,.fitting-grid select,.fitting-grid textarea{font-size:16px;min-height:48px}
+          .btn-gold{min-width:0;width:100%}
+          .about-section .btn-gold,.fitting-panel .btn-gold{width:auto;max-width:100%}
           .mobile-actionbar{display:grid;grid-template-columns:repeat(2,1fr);position:fixed;left:0;right:0;bottom:0;z-index:55;padding:8px 10px;background:rgba(35,20,26,.97);border-top:1px solid rgba(229,209,170,.4);padding-bottom:calc(8px + env(safe-area-inset-bottom))}
           .mobile-actionbar button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:46px;border:0;background:transparent;color:#F8EEE6;font:600 9px 'Plus Jakarta Sans'}
           .whatsapp-float{right:13px;bottom:calc(78px + env(safe-area-inset-bottom));width:50px;height:50px}
           .tips-float{display:none}
           footer#footer{padding-bottom:calc(98px + env(safe-area-inset-bottom))}
         }
-        @media(max-width:380px){.brand-sub{display:none}}
-        @media(max-width:480px){.hero-eyebrow{flex-direction:column;align-items:flex-start;gap:6px}}
+        @media(max-width:380px){.brand-sub{display:none}.header-actions{gap:3px}.icon-btn{width:40px;height:40px}.menu-toggle{width:40px;height:40px}}
       ` }} />
 
       <div className="top-sticky">
